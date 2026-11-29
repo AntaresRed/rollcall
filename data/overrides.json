@@ -1,153 +1,149 @@
 {
-  "_comment": [
-    "Amendments to the published spreadsheet. The institute changes schedules",
-    "after publishing and never reissues the file, so corrections live here and",
-    "are reapplied on every rebuild.",
-    "",
-    "Ops: move / add / remove / credits / venue / set_dates / add_course / break.",
-    "Target a course by \"name\" (durable) rather than \"code\" (derived); a break",
-    "by its \"label\".",
-    "Everything is declarative and idempotent: running the build twice is a no-op,",
-    "and an override that no longer matches the sheet fails loudly."
-  ],
-  "overrides": [
-    {
-      "op": "set_dates",
-      "name": "THE OPS-DRIVEN STARTUP",
-      "section": "A",
-      "note": "OM/SM-273 reissued: the workbook's own detail sheet says Friday 10:15+12:00, but the main grid and the circulated correction both say 08:30+10:15. Grid wins.",
-      "since": "2026-08-20",
-      "to": {
-        "sessions": [
-          {
-            "date": "2026-09-10",
-            "start": "16:15",
-            "end": "17:45"
-          },
-          {
-            "date": "2026-09-10",
-            "start": "18:00",
-            "end": "19:30"
-          },
-          {
-            "date": "2026-09-11",
-            "start": "08:30",
-            "end": "10:00"
-          },
-          {
-            "date": "2026-09-11",
-            "start": "10:15",
-            "end": "11:45"
-          },
-          {
-            "date": "2026-09-24",
-            "start": "16:15",
-            "end": "17:45"
-          },
-          {
-            "date": "2026-09-24",
-            "start": "18:00",
-            "end": "19:30"
-          },
-          {
-            "date": "2026-09-25",
-            "start": "08:30",
-            "end": "10:00"
-          },
-          {
-            "date": "2026-09-25",
-            "start": "10:15",
-            "end": "11:45"
-          },
-          {
-            "date": "2026-10-29",
-            "start": "16:15",
-            "end": "17:45"
-          },
-          {
-            "date": "2026-10-29",
-            "start": "18:00",
-            "end": "19:30"
-          },
-          {
-            "date": "2026-10-30",
-            "start": "08:30",
-            "end": "10:00"
-          },
-          {
-            "date": "2026-10-30",
-            "start": "10:15",
-            "end": "11:45"
-          },
-          {
-            "date": "2026-11-12",
-            "start": "16:15",
-            "end": "17:45"
-          },
-          {
-            "date": "2026-11-12",
-            "start": "18:00",
-            "end": "19:30"
-          },
-          {
-            "date": "2026-11-13",
-            "start": "08:30",
-            "end": "10:00"
-          },
-          {
-            "date": "2026-11-13",
-            "start": "10:15",
-            "end": "11:45"
-          },
-          {
-            "date": "2026-11-19",
-            "start": "16:15",
-            "end": "17:45"
-          },
-          {
-            "date": "2026-11-19",
-            "start": "18:00",
-            "end": "19:30"
-          },
-          {
-            "date": "2026-11-20",
-            "start": "08:30",
-            "end": "10:00"
-          },
-          {
-            "date": "2026-11-20",
-            "start": "10:15",
-            "end": "11:45"
-          }
-        ]
-      }
-    },
-    {
-      "op": "venue",
-      "name": "Consumption Culture & Markets",
-      "note": "moved to Amphi (West-100); the published grid still says L-4",
-      "since": "2026-08-31",
-      "from": {
-        "venue": "L-4"
-      },
-      "to": {
-        "venue": "Amphi (West-100)"
-      }
-    },
-    {
-      "op": "break",
-      "label": "Summer placement",
-      "note": "SIP ran 10-16 Oct; the Thursday and Friday classes on 08 and 09 Oct were held",
-      "since": "2026-10-27",
-      "calendar_note": "October 10 to October 16, 2026 (No MBA classes) — shortened from the printed October 8 to October 16",
-      "from": {
-        "from": "2026-10-08",
-        "to": "2026-10-16"
-      },
-      "to": {
-        "from": "2026-10-10",
-        "to": "2026-10-16"
-      }
-    }
-  ]
+ "_comment": [
+  "Amendments to the published spreadsheet. The institute changes schedules",
+  "after publishing and never reissues the file, so corrections live here and",
+  "are reapplied on every rebuild.",
+  "",
+  "Ops: move / add / remove / credits / venue / set_dates / add_course / break.",
+  "Target a course by \"name\" (durable) rather than \"code\" (derived); a break",
+  "by its \"label\".",
+  "Everything is declarative and idempotent: running the build twice is a no-op,",
+  "and an override that no longer matches the sheet fails loudly.",
+  "",
+  "Term VI (AY 2026-27). Term V's amendments are in git history (before",
+  "the Term VI rebuild); none of them name a Term VI course."
+ ],
+ "overrides": [
+  {
+   "op": "set_dates",
+   "name": "Global Leadership",
+   "section": "A",
+   "note": "starts after 25 Dec, then four a week: the grid's Tue and Thu 16:15 + 18:00 (per user, 2026-11-29). Runs to the end of term until an end date is known; skips the mid-term and placement weeks.",
+   "since": "2026-11-29",
+   "to": {
+    "sessions": [
+     {
+      "date": "2026-12-29",
+      "start": "16:15",
+      "end": "17:45"
+     },
+     {
+      "date": "2026-12-29",
+      "start": "18:00",
+      "end": "19:30"
+     },
+     {
+      "date": "2026-12-31",
+      "start": "16:15",
+      "end": "17:45"
+     },
+     {
+      "date": "2026-12-31",
+      "start": "18:00",
+      "end": "19:30"
+     },
+     {
+      "date": "2027-01-12",
+      "start": "16:15",
+      "end": "17:45"
+     },
+     {
+      "date": "2027-01-12",
+      "start": "18:00",
+      "end": "19:30"
+     },
+     {
+      "date": "2027-01-14",
+      "start": "16:15",
+      "end": "17:45"
+     },
+     {
+      "date": "2027-01-14",
+      "start": "18:00",
+      "end": "19:30"
+     },
+     {
+      "date": "2027-01-19",
+      "start": "16:15",
+      "end": "17:45"
+     },
+     {
+      "date": "2027-01-19",
+      "start": "18:00",
+      "end": "19:30"
+     },
+     {
+      "date": "2027-01-21",
+      "start": "16:15",
+      "end": "17:45"
+     },
+     {
+      "date": "2027-01-21",
+      "start": "18:00",
+      "end": "19:30"
+     },
+     {
+      "date": "2027-01-26",
+      "start": "16:15",
+      "end": "17:45"
+     },
+     {
+      "date": "2027-01-26",
+      "start": "18:00",
+      "end": "19:30"
+     },
+     {
+      "date": "2027-01-28",
+      "start": "16:15",
+      "end": "17:45"
+     },
+     {
+      "date": "2027-01-28",
+      "start": "18:00",
+      "end": "19:30"
+     },
+     {
+      "date": "2027-02-02",
+      "start": "16:15",
+      "end": "17:45"
+     },
+     {
+      "date": "2027-02-02",
+      "start": "18:00",
+      "end": "19:30"
+     },
+     {
+      "date": "2027-02-04",
+      "start": "16:15",
+      "end": "17:45"
+     },
+     {
+      "date": "2027-02-04",
+      "start": "18:00",
+      "end": "19:30"
+     },
+     {
+      "date": "2027-02-16",
+      "start": "16:15",
+      "end": "17:45"
+     },
+     {
+      "date": "2027-02-16",
+      "start": "18:00",
+      "end": "19:30"
+     },
+     {
+      "date": "2027-02-18",
+      "start": "16:15",
+      "end": "17:45"
+     },
+     {
+      "date": "2027-02-18",
+      "start": "18:00",
+      "end": "19:30"
+     }
+    ]
+   }
+  }
+ ]
 }

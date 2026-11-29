@@ -14,9 +14,20 @@ person's email to a course. So this scores candidates and only accepts a
 match above a threshold; anything else is left unmatched with a name and no
 email, which is also the expected, correct outcome for visiting faculty who
 have no institute address at all.
+
+From Term VI there is no course-instructor list, only the class schedule, so
+the first argument may instead be the term workbook itself:
+
+    python3 scripts/build_faculty.py \
+        "<Class Schedule for Term-VI ...>.xlsx" \
+        ../rollcall-resources/FacultyDirectory.tsv data/faculty.json
+
+Each grid cell carries instructor codes ("Suren-CC/CDM-VF"), and the sheet's
+"Abbreviations" block turns a code into a name.
 """
 
 import csv
+import os
 import json
 import re
 import sys
@@ -168,6 +179,109 @@ def parse_outline(path):
     return courses
 
 
+# A code written in a grid cell -> the code the Abbreviations block lists.
+# Case is ignored already (Spaul/SPaul, Pray-VF/PRay-VF); these are the
+# misspellings. Each must still be needed and still point at a listed code,
+# or the build stops.
+GRID_CODE_FIXES = {
+    "Abhisa": "Abhipsa",       # Managing Digital Businesses in Networked Market
+    "Rajeeb-VF": "Rajeev-VF",  # Applied Imagination
+}
+
+
+def parse_term_workbook(path):
+    """Courses and their instructors, from a term's class schedule grid."""
+    import openpyxl
+    # The grid's own patterns, so the two builders read a cell the same way.
+    sys.dont_write_bytecode = True  # no __pycache__ left in scripts/
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from build_catalogue import PHASE_RE, SECTION_PAREN_RE, SECTION_RE
+
+    wb = openpyxl.load_workbook(path, data_only=True)
+    ws = next(wb[s] for s in wb.sheetnames
+              if any(norm(c).lower().startswith("abbreviation")
+                     for row in wb[s].iter_rows(values_only=True) for c in row))
+    rows = [[norm(c) for c in r] for r in ws.iter_rows(values_only=True)]
+    at = next(i for i, r in enumerate(rows) if r and r[0].lower().startswith("abbreviation"))
+
+    legend = {}
+    for r in rows[at + 1:]:
+        if r and r[0].lower().startswith("dated"):
+            break
+        for i in range(0, len(r) - 1, 2):
+            code, full = r[i], r[i + 1]
+            if not code or not full:
+                continue
+            vf = bool(re.search(r"\(VF\)", full, re.I))
+            name = norm(re.sub(r"\((?:VF|CC)\)", "", TITLE_RE.sub("", full), flags=re.I))
+            prev = legend.get(code.lower())
+            if prev and prev["name"] != name:
+                raise SystemExit(f"abbreviation {code!r} is listed as both "
+                                 f"{prev['name']!r} and {name!r}")
+            legend[code.lower()] = {"name": name, "vf": vf}
+
+    fixes = {k.lower(): v.lower() for k, v in GRID_CODE_FIXES.items()}
+    for wrong, right in fixes.items():
+        if wrong in legend:
+            raise SystemExit(f"GRID_CODE_FIXES: {wrong!r} is listed now; drop the fix")
+        if right not in legend:
+            raise SystemExit(f"GRID_CODE_FIXES: {right!r} is not in the Abbreviations block")
+    used_fixes = set()
+
+    def resolve(token):
+        """'Suren-CC' -> (legend entry, 'CC'); None if it isn't a code."""
+        t = token.strip().lower()
+        if t in fixes:
+            used_fixes.add(t)
+            t = fixes[t]
+        role = None
+        m = re.fullmatch(r"(.+?)-(cc|vf)", t)
+        candidates = [t]
+        if m:
+            role = m.group(2).upper()
+            candidates.append(m.group(1))
+        for c in candidates:
+            if c in legend:
+                return legend[c], role or ("VF" if legend[c]["vf"] else None)
+        return None
+
+    courses, unknown = {}, []
+    for r in rows[:at]:
+        for cell in r[1:]:
+            text = norm(PHASE_RE.sub(" ", cell))
+            text = norm(SECTION_PAREN_RE.sub(" ", text))
+            if "(" not in text:
+                continue
+            name = norm(SECTION_RE.sub("", text[:text.find("(")]))
+            groups = re.findall(r"\(([^()]*)\)", text)
+            # The first bracket whose every part is a code is the instructors;
+            # an earlier one can be the title's own "(with simulation)".
+            people = None
+            for g in groups:
+                got = [resolve(t) for t in g.split("/")]
+                if all(got):
+                    people = got
+                    break
+            if people is None:
+                unknown.append((name, groups))
+                continue
+            entry = courses.setdefault(name, {
+                "official_code": None, "raw_name": name, "name": name,
+                "credit": None, "instructors": []})
+            for person, role in people:
+                if not any(i["name"] == person["name"] for i in entry["instructors"]):
+                    entry["instructors"].append({"name": person["name"], "role": role})
+
+    if unknown:
+        raise SystemExit("grid cells whose instructors aren't in the Abbreviations "
+                         "block (add a GRID_CODE_FIXES entry):\n" +
+                         "\n".join(f"   {n}: {g}" for n, g in unknown))
+    stale = set(fixes) - used_fixes
+    if stale:
+        raise SystemExit(f"GRID_CODE_FIXES no longer needed: {sorted(stale)}")
+    return list(courses.values())
+
+
 def parse_directory(path):
     with open(path, encoding="utf-8", newline="") as fh:
         rows = list(csv.reader(fh, delimiter="\t"))
@@ -193,7 +307,8 @@ def parse_directory(path):
 
 
 def build(outline_path, directory_path):
-    courses = parse_outline(outline_path)
+    courses = (parse_term_workbook(outline_path)
+               if outline_path.lower().endswith(".xlsx") else parse_outline(outline_path))
     directory = parse_directory(directory_path)
 
     unmatched_internal = []  # a name with no directory hit and no VF tag —

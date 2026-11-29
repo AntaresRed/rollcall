@@ -51,6 +51,9 @@ ALIASES = {
     # CR-1's door is also numbered 225; the layout board puts CR1 where 225
     # would be.
     "225": "CR-1",
+    # Term VI's grid calls the finance lab FinLab; it is FRTL 2 (P-2), not
+    # FRTL 1 downstairs.
+    "FinLab": "P-2",
 }
 
 CONFIRMED = "Confirmed"

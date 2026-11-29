@@ -120,8 +120,8 @@ src/
                       Utils (the hub) and what it opens — Faculty,
                       PorDetails —
                       plus ScheduleAdmin, reached from Profile
-  data/catalogue.json generated — do not edit by hand (second years)
-  data/catalogue-pgp1.json  generated — do not edit by hand (first years)
+  data/catalogue-pgp2-<year>-term-<n>.json  generated — do not edit by hand (second years)
+  data/catalogue-pgp1-<year>-term-<n>.json  generated — do not edit by hand (first years)
   data/menu.json      generated — do not edit by hand (day mess)
   data/night-menu.json generated — do not edit by hand (night canteens)
   data/directory.json generated — do not edit by hand
@@ -250,19 +250,20 @@ The flow:
 1. Build the catalogue from the spreadsheet. Second years (electives):
 
    ```
-   python scripts/build_catalogue.py "data/Class Schedule_Term-V_AY-2026-27.xlsx" src/data/catalogue.json data/overrides.json data/faculty.json 2027
+   python scripts/build_catalogue.py "../rollcall-resources/Class Schedule for Term-VI (2026-27)_62nd Batch.xlsx" src/data data/overrides.json data/faculty.json 2027
    ```
 
    First years (core curriculum, six sections):
 
    ```
-   python scripts/build_pgp1_catalogue.py "data/PGP1 term 2.xlsx" src/data/catalogue-pgp1.json src/data/directory.json 2028
+   python scripts/build_pgp1_catalogue.py "../rollcall-resources/PGP1 term 2.xlsx" src/data src/data/directory.json 2028
    ```
 
    The last argument is the **graduating year** the schedule serves, which is
    what matches it to its students. Both scripts stop rather than emit a
-   half-parsed term if the workbook has changed shape.
-2. Upload the resulting `catalogue.json` on the Schedule admin screen. It is
+   half-parsed term if the workbook has changed shape. Each writes a file
+   named for its batch and term, e.g. `catalogue-pgp2-2027-term-vi.json`.
+2. Upload that file on the Schedule admin screen. It is
    checked and stored as a **draft** — nothing changes for anybody.
 3. Press *What would change?* to see the difference against what is live.
 4. Press **See it as a student** to read the schedule the way somebody on it

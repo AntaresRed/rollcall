@@ -40,8 +40,8 @@ import CataloguePreview from "../src/screens/CataloguePreview";
 import LeaveMail from "../src/screens/LeaveMail";
 import GuestEntry from "../src/screens/GuestEntry";
 import HallBooking from "../src/screens/HallBooking";
-import pgp1 from "../src/data/catalogue-pgp1.json";
-import pgp2 from "../src/data/catalogue.json";
+import pgp1 from "../src/data/catalogue-pgp1-2028-term-ii.json";
+import pgp2 from "../src/data/catalogue-pgp2-2027-term-vi.json";
 import SignIn from "../src/screens/SignIn";
 import Splash from "../src/screens/Splash";
 

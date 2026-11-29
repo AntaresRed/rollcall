@@ -19,8 +19,9 @@ const fmtWhen = (iso) =>
  * term dates, the break weeks and every saved class row at once, and that is
  * not something to discover you have done by accident.
  *
- * The file this takes is the catalogue.json that scripts/build_catalogue.py
- * produces from the institute spreadsheet. Parsing the .xlsx here would mean
+ * The file this takes is the catalogue that scripts/build_catalogue.py (or
+ * build_pgp1_catalogue.py) produces from the institute spreadsheet, named for
+ * its batch and term: catalogue-pgp2-2027-term-vi.json. Parsing the .xlsx here would mean
  * a second implementation of seven hundred lines of parsing that has already
  * been beaten into shape against the real file, and two parsers that disagree
  * is a worse problem than one extra command.
@@ -66,7 +67,7 @@ export default function ScheduleAdmin({ onBack }) {
     if (/\.(xlsx|xls)$/i.test(file.name)) {
       setError(
         "That's the spreadsheet itself. Run it through build_catalogue.py first, " +
-        "then upload the catalogue.json it writes.",
+        "then upload the catalogue-….json it writes.",
       );
       return;
     }
@@ -200,9 +201,9 @@ export default function ScheduleAdmin({ onBack }) {
           accept=".json,application/json"
           onChange={(e) => readFile(e.target.files?.[0])}
         />
-        <span className="admin-drop-title">Choose a catalogue.json</span>
+        <span className="admin-drop-title">Choose a catalogue file</span>
         <span className="admin-drop-sub">
-          Produced by <code>python scripts/build_catalogue.py</code>
+          e.g. <code>catalogue-pgp2-2027-term-vi.json</code>, from <code>scripts/build_catalogue.py</code>
         </span>
       </label>
 

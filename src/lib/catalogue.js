@@ -1,4 +1,4 @@
-import bundled from "../data/catalogue.json";
+import bundled from "../data/catalogue-pgp2-2027-term-vi.json";
 
 /**
  * Which schedule the app is running on, and the lookups derived from it.

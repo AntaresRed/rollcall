@@ -1,0 +1,1611 @@
+{
+  "term": "TERM-VI: AY 2026-2027",
+  "slots": [
+    "08:30",
+    "10:15",
+    "12:00",
+    "14:30",
+    "16:15",
+    "18:00"
+  ],
+  "calendar": {
+    "term_start": "2026-11-30",
+    "pre_mid_end": "2027-01-03",
+    "post_mid_start": "2027-01-11",
+    "term_end": "2027-02-21",
+    "breaks": [
+      {
+        "label": "Mid-term exams",
+        "from": "2027-01-04",
+        "to": "2027-01-08",
+        "note": "January 04 - January 08, 2027"
+      },
+      {
+        "label": "Final placements",
+        "from": "2027-02-05",
+        "to": "2027-02-12",
+        "note": "February 05 - February 12, 2027 (No Classes this week)"
+      },
+      {
+        "label": "End-term exams",
+        "from": "2027-02-22",
+        "to": "2027-02-26",
+        "note": "February 22 - February 26, 2027 (No Classes this week)"
+      }
+    ]
+  },
+  "courses": [
+    {
+      "code": "AIMIAR",
+      "name": "Applied Imagination: Music, Improvisation and the Architecture of Resonance",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "MCHV",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 3,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "day": 5,
+            "start": "14:30",
+            "end": "16:00"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Nandita Roy",
+          "role": "CC",
+          "email": "nandita@iimcal.ac.in"
+        },
+        {
+          "name": "Rajeev Chakraborty",
+          "role": "VF",
+          "email": null
+        }
+      ]
+    },
+    {
+      "code": "BI",
+      "name": "Blockchain and Its Implications",
+      "phase": "post_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "N-22",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "day": 3,
+            "start": "10:15",
+            "end": "11:45"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Anik Mukherjee",
+          "role": null,
+          "email": "anik.mukherjee@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "CMS",
+      "name": "Competitive Marketing Strategy",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "FinLab",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 3,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "day": 3,
+            "start": "18:00",
+            "end": "19:30"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Suren Sista",
+          "role": null,
+          "email": "suren@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "CB2",
+      "name": "Cybersecurity for Business",
+      "phase": "pre_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "N-22",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "day": 3,
+            "start": "12:00",
+            "end": "13:30"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Anik Mukherjee",
+          "role": null,
+          "email": "anik.mukherjee@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "DBBRAF",
+      "name": "Decoding the Black-Box: Responsible AI & Future Tech Strategies",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "N-22",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 2,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "day": 4,
+            "start": "12:00",
+            "end": "13:30"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Rahul Kumar",
+          "role": null,
+          "email": "rahulk@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "DMRE",
+      "name": "Development and Management of Real Estate",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "L-4",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "day": 3,
+            "start": "14:30",
+            "end": "16:00"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Rima Mondal",
+          "role": null,
+          "email": "rima.mondal@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "ECCIFS",
+      "name": "Economics of Climate Change: Implications for Financial Sector",
+      "phase": "post_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "L-51",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 3,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Avijit Bansal",
+          "role": "CC",
+          "email": "avijit@iimcal.ac.in"
+        },
+        {
+          "name": "Runa Sarkar",
+          "role": null,
+          "email": "runa@iimcal.ac.in"
+        },
+        {
+          "name": "Samit Paul",
+          "role": null,
+          "email": "samit@iimcal.ac.in"
+        },
+        {
+          "name": "Dhruba Purakayastha",
+          "role": "VF",
+          "email": null
+        }
+      ]
+    },
+    {
+      "code": "ETM",
+      "name": "Economics of Talent Management",
+      "phase": "pre_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "N-22",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "day": 3,
+            "start": "10:15",
+            "end": "11:45"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Tanika Chakraborty",
+          "role": null,
+          "email": "tanika@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "EF",
+      "name": "Economics of the Firm",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "L-2",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "14:30",
+            "end": "16:00"
+          },
+          {
+            "day": 3,
+            "start": "14:30",
+            "end": "16:00"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Arijit Sen",
+          "role": null,
+          "email": "arijitsen@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "GAA",
+      "name": "Generative AI in Action",
+      "phase": "post_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "L-4",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 2,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "day": 4,
+            "start": "10:15",
+            "end": "11:45"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Soumyakanti Chakraborty",
+          "role": null,
+          "email": "soumyakc@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "GL",
+      "name": "Global Leadership",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "L-51",
+      "schedule_type": "dates",
+      "sections": {
+        "A": [
+          {
+            "date": "2026-12-29",
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2026-12-29",
+            "day": 2,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2026-12-31",
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2026-12-31",
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-12",
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-12",
+            "day": 2,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-14",
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-14",
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-19",
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-19",
+            "day": 2,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-21",
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-21",
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-26",
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-26",
+            "day": 2,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-28",
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-28",
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-02-02",
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-02-02",
+            "day": 2,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-02-04",
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-02-04",
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-02-16",
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-02-16",
+            "day": 2,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-02-18",
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-02-18",
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Abhishek Goel",
+          "role": null,
+          "email": "agoel@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "GPE2C",
+      "name": "Global Political Economy of the 21st Century",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "N-22",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 6,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "day": 7,
+            "start": "12:00",
+            "end": "13:30"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Biju Paul Abraham",
+          "role": "CC",
+          "email": "abraham@iimcal.ac.in"
+        },
+        {
+          "name": "Partha Ray",
+          "role": "VF",
+          "email": null
+        }
+      ]
+    },
+    {
+      "code": "IBH",
+      "name": "Indian Business History",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "L-51",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 3,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "day": 6,
+            "start": "14:30",
+            "end": "16:00"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Rajesh Bhattacharya",
+          "role": "CC",
+          "email": "rb@iimcal.ac.in"
+        },
+        {
+          "name": "Raj Shekar Basu",
+          "role": "VF",
+          "email": null
+        }
+      ]
+    },
+    {
+      "code": "IM",
+      "name": "Internal Marketing",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "L-51",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 2,
+            "start": "14:30",
+            "end": "16:00"
+          },
+          {
+            "day": 4,
+            "start": "14:30",
+            "end": "16:00"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Koushiki Choudhury",
+          "role": null,
+          "email": "koushiki@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "MMLPC",
+      "name": "Management and Marketing Lessons in Political Campaigns",
+      "phase": "pre_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "L-52",
+      "schedule_type": "dates",
+      "sections": {
+        "A": [
+          {
+            "date": "2026-12-04",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2026-12-04",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2026-12-05",
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-05",
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2026-12-11",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2026-12-11",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2026-12-18",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2026-12-18",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2026-12-19",
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-19",
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30"
+          }
+        ]
+      },
+      "official_code": "MK-272",
+      "instructors": [
+        {
+          "name": "Prashant Mishra",
+          "role": "CC",
+          "email": "prashant@iimcal.ac.in"
+        },
+        {
+          "name": "Shreyans Mehta",
+          "role": "VF",
+          "email": null
+        }
+      ]
+    },
+    {
+      "code": "MDBNM",
+      "name": "Managing Digital Businesses in Networked Market",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "Amphi East-150",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "day": 2,
+            "start": "18:00",
+            "end": "19:30"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Abhipsa Pal",
+          "role": null,
+          "email": "abhipsapal@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "MEM",
+      "name": "Media & Entertainment Marketing",
+      "phase": "post_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "L-51",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "day": 1,
+            "start": "18:00",
+            "end": "19:30"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Koushiki Choudhury",
+          "role": "CC",
+          "email": "koushiki@iimcal.ac.in"
+        },
+        {
+          "name": "C. D. Mitra",
+          "role": "VF",
+          "email": null
+        }
+      ]
+    },
+    {
+      "code": "OS",
+      "name": "Operations Strategy",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "Amphi West-100",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "day": 3,
+            "start": "18:00",
+            "end": "19:30"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Partha Priya Datta",
+          "role": null,
+          "email": "ppdatta@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "OWPPEP",
+      "name": "Organising Work: Past, Present and Evolving Possibilities",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "L-51",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "14:30",
+            "end": "16:00"
+          },
+          {
+            "day": 3,
+            "start": "14:30",
+            "end": "16:00"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Nimruji Prasad J",
+          "role": null,
+          "email": "nimruji@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "PM",
+      "name": "Product Management",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "Amphi East-150",
+      "schedule_type": "dates",
+      "sections": {
+        "A": [
+          {
+            "date": "2026-12-10",
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2026-12-10",
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2026-12-11",
+            "day": 5,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-11",
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2026-12-17",
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2026-12-17",
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2026-12-18",
+            "day": 5,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-18",
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2027-01-14",
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-14",
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-15",
+            "day": 5,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2027-01-15",
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2027-01-21",
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-21",
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-22",
+            "day": 5,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2027-01-22",
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2027-01-28",
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-28",
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-29",
+            "day": 5,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2027-01-29",
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30"
+          }
+        ]
+      },
+      "official_code": "MK-218",
+      "instructors": [
+        {
+          "name": "Prashant Mishra",
+          "role": "CC",
+          "email": "prashant@iimcal.ac.in"
+        },
+        {
+          "name": "Vishal M Haria",
+          "role": "VF",
+          "email": null
+        }
+      ]
+    },
+    {
+      "code": "RM",
+      "name": "Relationship Marketing",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "N-22",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 2,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "day": 4,
+            "start": "10:15",
+            "end": "11:45"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Suren Sista",
+          "role": null,
+          "email": "suren@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "SSCM",
+      "name": "Signs, Symbols and Codes in Marketing",
+      "phase": "pre_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "L-51",
+      "schedule_type": "dates",
+      "sections": {
+        "A": [
+          {
+            "date": "2026-12-11",
+            "day": 5,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-11",
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2026-12-17",
+            "day": 4,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-17",
+            "day": 4,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2026-12-18",
+            "day": 5,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-18",
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2026-12-24",
+            "day": 4,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-24",
+            "day": 4,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2026-12-25",
+            "day": 5,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-25",
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30"
+          }
+        ]
+      },
+      "official_code": "MK-274",
+      "instructors": [
+        {
+          "name": "Prashant Mishra",
+          "role": "CC",
+          "email": "prashant@iimcal.ac.in"
+        },
+        {
+          "name": "Ridhi Agarwal",
+          "role": "VF",
+          "email": null
+        }
+      ]
+    },
+    {
+      "code": "SEDM",
+      "name": "Simulations of Economic Decision Making",
+      "phase": "post_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "FinLab",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 2,
+            "start": "14:30",
+            "end": "16:00"
+          },
+          {
+            "day": 4,
+            "start": "14:30",
+            "end": "16:00"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Somdeep Chatterjee",
+          "role": null,
+          "email": "somdeep@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "SMM",
+      "name": "Sports, Marketing and Management",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "Amphi East-150",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "14:30",
+            "end": "16:00"
+          },
+          {
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45"
+          }
+        ],
+        "B": [
+          {
+            "day": 1,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "day": 2,
+            "start": "14:30",
+            "end": "16:00"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Suren Sista",
+          "role": "CC",
+          "email": "suren@iimcal.ac.in"
+        },
+        {
+          "name": "C. D. Mitra",
+          "role": "VF",
+          "email": null
+        }
+      ]
+    },
+    {
+      "code": "SL",
+      "name": "Strategic Leadership",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "N-22",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Anirvan Pant",
+          "role": null,
+          "email": "anirvan@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "SMITB",
+      "name": "Strategic Marketing of Innovation and Technology Business",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "L-51",
+      "schedule_type": "dates",
+      "sections": {
+        "A": [
+          {
+            "date": "2026-12-11",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2026-12-11",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2026-12-12",
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-12",
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2026-12-18",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2026-12-18",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2026-12-19",
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-19",
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2027-01-15",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-15",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-16",
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2027-01-16",
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2027-01-22",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-22",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-23",
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2027-01-23",
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2027-01-29",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-29",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-30",
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2027-01-30",
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30"
+          }
+        ]
+      },
+      "official_code": "MK-257",
+      "instructors": [
+        {
+          "name": "Suren Sista",
+          "role": "CC",
+          "email": "suren@iimcal.ac.in"
+        },
+        {
+          "name": "Prakash Bagri",
+          "role": "VF",
+          "email": null
+        }
+      ]
+    },
+    {
+      "code": "TFS",
+      "name": "Topics in Financial Services",
+      "phase": "pre_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "Amphi East-150",
+      "schedule_type": "dates",
+      "sections": {
+        "A": [
+          {
+            "date": "2026-12-15",
+            "day": 2,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-15",
+            "day": 2,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2026-12-16",
+            "day": 3,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-16",
+            "day": 3,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2026-12-17",
+            "day": 4,
+            "start": "08:30",
+            "end": "10:00"
+          },
+          {
+            "date": "2026-12-22",
+            "day": 2,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-22",
+            "day": 2,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2026-12-23",
+            "day": 3,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-23",
+            "day": 3,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2026-12-24",
+            "day": 4,
+            "start": "08:30",
+            "end": "10:00"
+          }
+        ]
+      },
+      "official_code": "FI-286",
+      "instructors": [
+        {
+          "name": "Sudhir Jaiswall",
+          "role": "CC",
+          "email": "sudhir@iimcal.ac.in"
+        },
+        {
+          "name": "Balachandran R",
+          "role": "VF",
+          "email": null
+        }
+      ]
+    },
+    {
+      "code": "TMFEM",
+      "name": "Treasury Management and Foreign Exchange Markets",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "Amphi West-100",
+      "schedule_type": "dates",
+      "sections": {
+        "A": [
+          {
+            "date": "2026-12-18",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2026-12-18",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2026-12-19",
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2026-12-19",
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2027-01-01",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-01",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-02",
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2027-01-02",
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2027-01-15",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-15",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-16",
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2027-01-16",
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2027-01-29",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-01-29",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-01-30",
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2027-01-30",
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30"
+          },
+          {
+            "date": "2027-02-19",
+            "day": 5,
+            "start": "16:15",
+            "end": "17:45"
+          },
+          {
+            "date": "2027-02-19",
+            "day": 5,
+            "start": "18:00",
+            "end": "19:30"
+          },
+          {
+            "date": "2027-02-20",
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45"
+          },
+          {
+            "date": "2027-02-20",
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30"
+          }
+        ]
+      },
+      "official_code": "FI-295",
+      "instructors": [
+        {
+          "name": "Vivek Rajvanshi",
+          "role": "CC",
+          "email": "vivekr@iimcal.ac.in"
+        },
+        {
+          "name": "Satish Krishnan",
+          "role": "VF",
+          "email": null
+        }
+      ]
+    }
+  ],
+  "cohort_year": 2027,
+  "kind": "electives"
+}

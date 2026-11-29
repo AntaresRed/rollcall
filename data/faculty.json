@@ -1,84 +1,9 @@
 [
   {
-    "official_code": "BC-202",
-    "raw_name": "Ethics and Values in International Business",
-    "name": "Ethics and Values in International Business",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Nisigandha Bhuyan",
-        "role": null,
-        "email": "nisigandha@iimcal.ac.in",
-        "directory_name": "Nisigandha Bhuyan",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "BC-205",
-    "raw_name": "Cross Cultural Business Communication Post Mid Term",
-    "name": "Cross Cultural Business Communication",
-    "credit": "1.5",
-    "instructors": [
-      {
-        "name": "Apoorva Bharadwaj",
-        "role": null,
-        "email": "apoorva@iimcal.ac.in",
-        "directory_name": "Apoorva Bharadwaj",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "BC-221",
-    "raw_name": "Managerial Excellence: Insights from Indian Philosophy",
-    "name": "Managerial Excellence: Insights from Indian Philosophy",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Nisigandha Bhuyan",
-        "role": null,
-        "email": "nisigandha@iimcal.ac.in",
-        "directory_name": "Nisigandha Bhuyan",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "BC-222",
-    "raw_name": "Inside Storytelling – Theories and Praxis for Communication and Management 2 Sections",
-    "name": "Inside Storytelling – Theories and Praxis for Communication and Management",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Nandita Roy",
-        "role": null,
-        "email": "nandita@iimcal.ac.in",
-        "directory_name": "Nandita Roy",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "EC-235",
-    "raw_name": "The Economics of Corporate Sustainability",
-    "name": "The Economics of Corporate Sustainability",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Runa Sarkar",
-        "role": null,
-        "email": "runa@iimcal.ac.in",
-        "directory_name": "Runa Sarkar",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "EC/HR-263",
-    "raw_name": "Economics of Talent Management Post Mid Term (Cross listed with the HRM Group)",
+    "official_code": null,
+    "raw_name": "Economics of Talent Management",
     "name": "Economics of Talent Management",
-    "credit": "1.5",
+    "credit": null,
     "instructors": [
       {
         "name": "Tanika Chakraborty",
@@ -90,32 +15,159 @@
     ]
   },
   {
-    "official_code": "EC-267",
-    "raw_name": "Market Design: Applications and Analysis New Course",
-    "name": "Market Design: Applications and Analysis",
-    "credit": "3",
+    "official_code": null,
+    "raw_name": "Cybersecurity for Business",
+    "name": "Cybersecurity for Business",
+    "credit": null,
     "instructors": [
       {
-        "name": "Madhuparna Karmokar",
-        "role": "CC",
-        "email": "madhuparnak@iimcal.ac.in",
-        "directory_name": "Madhuparna Karmokar",
-        "match_confidence": 1.0
-      },
-      {
-        "name": "Conan Mukherjee",
+        "name": "Anik Mukherjee",
         "role": null,
-        "email": "conan.mukherjee@iimcal.ac.in",
-        "directory_name": "Conan Mukherjee",
+        "email": "anik.mukherjee@iimcal.ac.in",
+        "directory_name": "Anik Mukherjee",
         "match_confidence": 1.0
       }
     ]
   },
   {
-    "official_code": "FI-242",
-    "raw_name": "Bank Management",
-    "name": "Bank Management",
-    "credit": "3",
+    "official_code": null,
+    "raw_name": "Economics of the Firm",
+    "name": "Economics of the Firm",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Arijit Sen",
+        "role": null,
+        "email": "arijitsen@iimcal.ac.in",
+        "directory_name": "Arijit Sen",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Sports, Marketing and Management",
+    "name": "Sports, Marketing and Management",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Suren Sista",
+        "role": "CC",
+        "email": "suren@iimcal.ac.in",
+        "directory_name": "Suren Sista",
+        "match_confidence": 1.0
+      },
+      {
+        "name": "C. D. Mitra",
+        "role": "VF",
+        "email": null,
+        "directory_name": null,
+        "match_confidence": 0.7
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Managing Digital Businesses in Networked Market",
+    "name": "Managing Digital Businesses in Networked Market",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Abhipsa Pal",
+        "role": null,
+        "email": "abhipsapal@iimcal.ac.in",
+        "directory_name": "Abhipsa Pal",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Blockchain and Its Implications",
+    "name": "Blockchain and Its Implications",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Anik Mukherjee",
+        "role": null,
+        "email": "anik.mukherjee@iimcal.ac.in",
+        "directory_name": "Anik Mukherjee",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Media & Entertainment Marketing",
+    "name": "Media & Entertainment Marketing",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Koushiki Choudhury",
+        "role": "CC",
+        "email": "koushiki@iimcal.ac.in",
+        "directory_name": "Koushiki Choudhury",
+        "match_confidence": 1.0
+      },
+      {
+        "name": "C. D. Mitra",
+        "role": "VF",
+        "email": null,
+        "directory_name": null,
+        "match_confidence": 0.7
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Development and Management of Real Estate",
+    "name": "Development and Management of Real Estate",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Rima Mondal",
+        "role": null,
+        "email": "rima.mondal@iimcal.ac.in",
+        "directory_name": "Rima Mondal",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Operations Strategy",
+    "name": "Operations Strategy",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Partha Priya Datta",
+        "role": null,
+        "email": "ppdatta@iimcal.ac.in",
+        "directory_name": "Partha Priya Datta",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Organising Work: Past, Present and Evolving Possibilities",
+    "name": "Organising Work: Past, Present and Evolving Possibilities",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Nimruji Prasad J",
+        "role": null,
+        "email": "nimruji@iimcal.ac.in",
+        "directory_name": "Nimruji Prasad J.",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Topics in Financial Services",
+    "name": "Topics in Financial Services",
+    "credit": null,
     "instructors": [
       {
         "name": "Sudhir Jaiswall",
@@ -134,35 +186,176 @@
     ]
   },
   {
-    "official_code": "FI-255",
-    "raw_name": "Fixed Income Markets",
-    "name": "Fixed Income Markets",
-    "credit": "3",
+    "official_code": null,
+    "raw_name": "Generative AI in Action",
+    "name": "Generative AI in Action",
+    "credit": null,
     "instructors": [
       {
-        "name": "Vivek Rajvanshi",
+        "name": "Soumyakanti Chakraborty",
         "role": null,
-        "email": "vivekr@iimcal.ac.in",
-        "directory_name": "Vivek Rajvanshi",
+        "email": "soumyakc@iimcal.ac.in",
+        "directory_name": "Soumyakanti Chakraborty",
         "match_confidence": 1.0
       }
     ]
   },
   {
-    "official_code": "FI-283",
-    "raw_name": "Financial Risk Management",
-    "name": "Financial Risk Management",
-    "credit": "3",
+    "official_code": null,
+    "raw_name": "Decoding the Black-Box: Responsible AI & Future Tech Strategies",
+    "name": "Decoding the Black-Box: Responsible AI & Future Tech Strategies",
+    "credit": null,
     "instructors": [
       {
-        "name": "Sudhakar Reddy",
+        "name": "Rahul Kumar",
+        "role": null,
+        "email": "rahulk@iimcal.ac.in",
+        "directory_name": "Rahul Kumar",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Internal Marketing",
+    "name": "Internal Marketing",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Koushiki Choudhury",
+        "role": null,
+        "email": "koushiki@iimcal.ac.in",
+        "directory_name": "Koushiki Choudhury",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Global Leadership",
+    "name": "Global Leadership",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Abhishek Goel",
+        "role": null,
+        "email": "agoel@iimcal.ac.in",
+        "directory_name": "Abhishek Goel",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Relationship Marketing",
+    "name": "Relationship Marketing",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Suren Sista",
+        "role": null,
+        "email": "suren@iimcal.ac.in",
+        "directory_name": "Suren Sista",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Simulations of Economic Decision Making",
+    "name": "Simulations of Economic Decision Making",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Somdeep Chatterjee",
+        "role": null,
+        "email": "somdeep@iimcal.ac.in",
+        "directory_name": "Somdeep Chatterjee",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Strategic Leadership",
+    "name": "Strategic Leadership",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Anirvan Pant",
+        "role": null,
+        "email": "anirvan@iimcal.ac.in",
+        "directory_name": "Anirvan Pant",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Economics of Climate Change: Implications for Financial Sector",
+    "name": "Economics of Climate Change: Implications for Financial Sector",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Avijit Bansal",
         "role": "CC",
-        "email": "sudhakar@iimcal.ac.in",
-        "directory_name": "Sudhakara Syamala Reddy",
+        "email": "avijit@iimcal.ac.in",
+        "directory_name": "Avijit Bansal",
         "match_confidence": 1.0
       },
       {
-        "name": "Deep Narayan Mukherjee",
+        "name": "Runa Sarkar",
+        "role": null,
+        "email": "runa@iimcal.ac.in",
+        "directory_name": "Runa Sarkar",
+        "match_confidence": 1.0
+      },
+      {
+        "name": "Samit Paul",
+        "role": null,
+        "email": "samit@iimcal.ac.in",
+        "directory_name": "Samit Paul",
+        "match_confidence": 1.0
+      },
+      {
+        "name": "Dhruba Purakayastha",
+        "role": "VF",
+        "email": null,
+        "directory_name": null,
+        "match_confidence": 0.6
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Competitive Marketing Strategy",
+    "name": "Competitive Marketing Strategy",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Suren Sista",
+        "role": null,
+        "email": "suren@iimcal.ac.in",
+        "directory_name": "Suren Sista",
+        "match_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Applied Imagination: Music, Improvisation and the Architecture of Resonance",
+    "name": "Applied Imagination: Music, Improvisation and the Architecture of Resonance",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Nandita Roy",
+        "role": "CC",
+        "email": "nandita@iimcal.ac.in",
+        "directory_name": "Nandita Roy",
+        "match_confidence": 1.0
+      },
+      {
+        "name": "Rajeev Chakraborty",
         "role": "VF",
         "email": null,
         "directory_name": null,
@@ -171,16 +364,82 @@
     ]
   },
   {
-    "official_code": "FI-296",
-    "raw_name": "International Financial Management Pre Mid Term",
-    "name": "International Financial Management",
-    "credit": "1.5",
+    "official_code": null,
+    "raw_name": "Indian Business History",
+    "name": "Indian Business History",
+    "credit": null,
     "instructors": [
       {
-        "name": "Sudarshan Kumar",
+        "name": "Rajesh Bhattacharya",
         "role": "CC",
-        "email": "sudarshank@iimcal.ac.in",
-        "directory_name": "Sudarshan Kumar",
+        "email": "rb@iimcal.ac.in",
+        "directory_name": "Rajesh Bhattacharya",
+        "match_confidence": 1.0
+      },
+      {
+        "name": "Raj Shekar Basu",
+        "role": "VF",
+        "email": null,
+        "directory_name": null,
+        "match_confidence": 0.7
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Product Management",
+    "name": "Product Management",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Prashant Mishra",
+        "role": "CC",
+        "email": "prashant@iimcal.ac.in",
+        "directory_name": "Prashant Mishra",
+        "match_confidence": 1.0
+      },
+      {
+        "name": "Vishal M Haria",
+        "role": "VF",
+        "email": null,
+        "directory_name": null,
+        "match_confidence": 0.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Signs, Symbols and Codes in Marketing",
+    "name": "Signs, Symbols and Codes in Marketing",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Prashant Mishra",
+        "role": "CC",
+        "email": "prashant@iimcal.ac.in",
+        "directory_name": "Prashant Mishra",
+        "match_confidence": 1.0
+      },
+      {
+        "name": "Ridhi Agarwal",
+        "role": "VF",
+        "email": null,
+        "directory_name": null,
+        "match_confidence": 0.0
+      }
+    ]
+  },
+  {
+    "official_code": null,
+    "raw_name": "Treasury Management and Foreign Exchange Markets",
+    "name": "Treasury Management and Foreign Exchange Markets",
+    "credit": null,
+    "instructors": [
+      {
+        "name": "Vivek Rajvanshi",
+        "role": "CC",
+        "email": "vivekr@iimcal.ac.in",
+        "directory_name": "Vivek Rajvanshi",
         "match_confidence": 1.0
       },
       {
@@ -193,42 +452,20 @@
     ]
   },
   {
-    "official_code": "MK-211",
-    "raw_name": "Integrated Marketing Communication",
-    "name": "Integrated Marketing Communication",
-    "credit": "3",
+    "official_code": null,
+    "raw_name": "Strategic Marketing of Innovation and Technology Business",
+    "name": "Strategic Marketing of Innovation and Technology Business",
+    "credit": null,
     "instructors": [
       {
-        "name": "Koushiki Choudhury",
+        "name": "Suren Sista",
         "role": "CC",
-        "email": "koushiki@iimcal.ac.in",
-        "directory_name": "Koushiki Choudhury",
+        "email": "suren@iimcal.ac.in",
+        "directory_name": "Suren Sista",
         "match_confidence": 1.0
       },
       {
-        "name": "D P Ghosh",
-        "role": "VF",
-        "email": null,
-        "directory_name": null,
-        "match_confidence": 0.7
-      }
-    ]
-  },
-  {
-    "official_code": "MK-212",
-    "raw_name": "Sales and Distribution Management",
-    "name": "Sales and Distribution Management",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Ramendra Singh",
-        "role": "CC",
-        "email": "ramendra@iimcal.ac.in",
-        "directory_name": "Ramendra Singh",
-        "match_confidence": 1.0
-      },
-      {
-        "name": "Joydeep Biswas",
+        "name": "Prakash Bagri",
         "role": "VF",
         "email": null,
         "directory_name": null,
@@ -237,429 +474,42 @@
     ]
   },
   {
-    "official_code": "MK-214",
-    "raw_name": "Consumer Behaviour",
-    "name": "Consumer Behaviour",
-    "credit": "3",
+    "official_code": null,
+    "raw_name": "Management and Marketing Lessons in Political Campaigns",
+    "name": "Management and Marketing Lessons in Political Campaigns",
+    "credit": null,
     "instructors": [
       {
-        "name": "Rashmi Kumari",
-        "role": null,
-        "email": "rashmik@iimcal.ac.in",
-        "directory_name": "Rashmi Kumari",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "MK-229",
-    "raw_name": "Marketing Theory and Contemporary Issues 2 Sections",
-    "name": "Marketing Theory and Contemporary Issues",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Avinash Kumar",
+        "name": "Prashant Mishra",
         "role": "CC",
-        "email": "avinash@iimcal.ac.in",
-        "directory_name": "Avinash Kumar",
+        "email": "prashant@iimcal.ac.in",
+        "directory_name": "Prashant Mishra",
         "match_confidence": 1.0
       },
       {
-        "name": "C. D. Mitra",
+        "name": "Shreyans Mehta",
         "role": "VF",
         "email": null,
         "directory_name": null,
-        "match_confidence": 0.7
+        "match_confidence": 0.79
       }
     ]
   },
   {
-    "official_code": "MK-252",
-    "raw_name": "Managing Retailing",
-    "name": "Managing Retailing",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Ramendra Singh",
-        "role": "CC",
-        "email": "ramendra@iimcal.ac.in",
-        "directory_name": "Ramendra Singh",
-        "match_confidence": 1.0
-      },
-      {
-        "name": "K. Dasaratharaman",
-        "role": "VF",
-        "email": null,
-        "directory_name": null,
-        "match_confidence": 0.0
-      }
-    ]
-  },
-  {
-    "official_code": "MK-255",
-    "raw_name": "Marketing to Bottom of Pyramid Consumers",
-    "name": "Marketing to Bottom of Pyramid Consumers",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Ramendra Singh",
-        "role": null,
-        "email": "ramendra@iimcal.ac.in",
-        "directory_name": "Ramendra Singh",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "MK-264",
-    "raw_name": "Non-profit and Social Marketing",
-    "name": "Non-profit and Social Marketing",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Koushiki Choudhury",
-        "role": null,
-        "email": "koushiki@iimcal.ac.in",
-        "directory_name": "Koushiki Choudhury",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "MK-266",
-    "raw_name": "Pricing Decisions (2nd Offering) Post Mid Term",
-    "name": "Pricing Decisions",
-    "credit": "1.5",
-    "instructors": [
-      {
-        "name": "Ritu Mehta",
-        "role": null,
-        "email": "ritumehta@iimcal.ac.in",
-        "directory_name": "Ritu Mehta",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "MI-279",
-    "raw_name": "Social Network Analytics 2nd Offering",
-    "name": "Social Network Analytics",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Uttam K. Sarkar",
-        "role": null,
-        "email": "uttam@iimcal.ac.in",
-        "directory_name": "Uttam Kumar Sarkar",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "MI-281",
-    "raw_name": "Analytics in Practice Pre Mid Term",
-    "name": "Analytics in Practice",
-    "credit": "1.5",
-    "instructors": [
-      {
-        "name": "Abhipsa Pal",
-        "role": "CC",
-        "email": "abhipsapal@iimcal.ac.in",
-        "directory_name": "Abhipsa Pal",
-        "match_confidence": 1.0
-      },
-      {
-        "name": "Atanu Ghosh",
-        "role": "VF",
-        "email": null,
-        "directory_name": null,
-        "match_confidence": 0.77
-      }
-    ]
-  },
-  {
-    "official_code": "MI-291",
-    "raw_name": "Managing Digital Transformation Pre Mid Term",
-    "name": "Managing Digital Transformation",
-    "credit": "1.5",
-    "instructors": [
-      {
-        "name": "Abhipsa Pal",
-        "role": null,
-        "email": "abhipsapal@iimcal.ac.in",
-        "directory_name": "Abhipsa Pal",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "MI-298",
-    "raw_name": "Managing Technology and Information Systems for Industry 4.0",
-    "name": "Managing Technology and Information Systems for Industry 4.0",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Abhipsa Pal",
-        "role": "CC",
-        "email": "abhipsapal@iimcal.ac.in",
-        "directory_name": "Abhipsa Pal",
-        "match_confidence": 1.0
-      },
-      {
-        "name": "Atanu Ghosh",
-        "role": "VF",
-        "email": null,
-        "directory_name": null,
-        "match_confidence": 0.77
-      }
-    ]
-  },
-  {
-    "official_code": "MI-300",
-    "raw_name": "Design Thinking for Digital Products and Services Post-Mid Term, Credit Change",
-    "name": "Design Thinking for Digital Products and Services ,",
-    "credit": "1.5",
-    "instructors": [
-      {
-        "name": "Priya Seetharaman",
-        "role": "CC",
-        "email": "priyas@iimcal.ac.in",
-        "directory_name": "Priya Seetharaman",
-        "match_confidence": 1.0
-      },
-      {
-        "name": "Anbu Rathinavel",
-        "role": "VF",
-        "email": null,
-        "directory_name": null,
-        "match_confidence": 0.0
-      },
-      {
-        "name": "Ramakrishnan V.",
-        "role": "VF",
-        "email": null,
-        "directory_name": null,
-        "match_confidence": 0.0
-      }
-    ]
-  },
-  {
-    "official_code": "OB-215",
-    "raw_name": "Methods & Evidences in Organizational Behavior",
-    "name": "Methods & Evidences in Organizational Behavior",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Rajiv Kumar",
-        "role": null,
-        "email": "rajiv@iimcal.ac.in",
-        "directory_name": "Rajiv Kumar",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "OB-223",
-    "raw_name": "Management of Self in Organisations",
-    "name": "Management of Self in Organisations",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Abhishek Goel",
-        "role": null,
-        "email": "agoel@iimcal.ac.in",
-        "directory_name": "Abhishek Goel",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "OB-238",
-    "raw_name": "Creating, Managing, and Leading Social Enterprises",
-    "name": "Creating, Managing, and Leading Social Enterprises",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Devi Vijay",
-        "role": null,
-        "email": "devivijay@iimcal.ac.in",
-        "directory_name": "Devi Vijay",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "OB-243",
-    "raw_name": "Managing Teams in Organizations Pre Mid Term",
-    "name": "Managing Teams in Organizations",
-    "credit": "1.5",
-    "instructors": [
-      {
-        "name": "Chayanika Bhayana",
-        "role": null,
-        "email": "chayanika@iimcal.ac.in",
-        "directory_name": "Chayanika Bhayana",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "OB-244",
-    "raw_name": "Managing Diversity and Inclusion in Organizations Pre Mid Term",
-    "name": "Managing Diversity and Inclusion in Organizations",
-    "credit": "1.5",
-    "instructors": [
-      {
-        "name": "Anupama Kondayya",
-        "role": null,
-        "email": "akondayya@iimcal.ac.in",
-        "directory_name": "Anupama Kondayya",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "OM-238",
-    "raw_name": "Logistics and Supply Chain Management : (Cap of 54 students [1 section] for 54 to 100 registrations and 108 students [2 sections] for more than 100 registrations) 2nd Offering",
-    "name": "Logistics and Supply Chain Management :",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Balram Avittathur",
-        "role": null,
-        "email": "balram@iimcal.ac.in",
-        "directory_name": "Balram Avittathur",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "OM-257",
-    "raw_name": "Statistics for Data Science and Business Analysis Post Mid Term",
-    "name": "Statistics for Data Science and Business Analysis",
-    "credit": "1.5",
-    "instructors": [
-      {
-        "name": "Sabyasachi Mukhopadhyay",
-        "role": null,
-        "email": "sabym@iimcal.ac.in",
-        "directory_name": "Sabyasachi Mukhopadhyay",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "OM-260",
-    "raw_name": "Business Constraints Management Pre Mid Term [Cap of 60 students (1 section) for 60 to 100 registrations and 120 students (2 sections) for more than 100 registrations] Credit Change + Rename",
-    "name": "Business Constraints Management [Cap of 60 students for 60 to 100 registrations and 120 students for more than 100 registrations] +",
-    "credit": "1.5",
-    "instructors": [
-      {
-        "name": "Umang Varshney",
-        "role": null,
-        "email": "umangvarshney@iimcal.ac.in",
-        "directory_name": "Umang Varshney",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "OM/SM-273",
-    "raw_name": "THE OPS-DRIVEN STARTUP: How Execution Builds Moats, Markets, And Momentum (Cross listed with the EC Group)",
-    "name": "THE OPS-DRIVEN STARTUP: How Execution Builds Moats, Markets, And Momentum",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Partha Priya Datta",
-        "role": "CC",
-        "email": "ppdatta@iimcal.ac.in",
-        "directory_name": "Partha Priya Datta",
-        "match_confidence": 1.0
-      },
-      {
-        "name": "R Rangarajan Iyengar",
-        "role": "VF",
-        "email": null,
-        "directory_name": null,
-        "match_confidence": 0.0
-      }
-    ]
-  },
-  {
-    "official_code": "PP-215",
-    "raw_name": "Country Risk Analysis (54 IIMC Students + 6 Exchange Students) 2nd Offering",
-    "name": "Country Risk Analysis",
-    "credit": "3",
+    "official_code": null,
+    "raw_name": "Global Political Economy of the 21st Century",
+    "name": "Global Political Economy of the 21st Century",
+    "credit": null,
     "instructors": [
       {
         "name": "Biju Paul Abraham",
-        "role": null,
+        "role": "CC",
         "email": "abraham@iimcal.ac.in",
         "directory_name": "Biju Paul Abraham",
         "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "PP-259",
-    "raw_name": "Consumption Culture & Markets",
-    "name": "Consumption Culture & Markets",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Manish Thakur",
-        "role": null,
-        "email": "mt@iimcal.ac.in",
-        "directory_name": "Manish Thakur",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "PP-278",
-    "raw_name": "Managing Global Cities Post Mid Term",
-    "name": "Managing Global Cities",
-    "credit": "1.5",
-    "instructors": [
-      {
-        "name": "Rohit Negi",
-        "role": null,
-        "email": "rohit.n@iimcal.ac.in",
-        "directory_name": "Rohit Negi",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "SM-252",
-    "raw_name": "Strategic Decision Making in International Business",
-    "name": "Strategic Decision Making in International Business",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Ramya T Venkateswaran",
-        "role": null,
-        "email": "ramyatv@iimcal.ac.in",
-        "directory_name": "Ramya Tarakad Venkateswaran",
-        "match_confidence": 1.0
-      }
-    ]
-  },
-  {
-    "official_code": "SM-260",
-    "raw_name": "Industry Analysis, Strategy and Performance",
-    "name": "Industry Analysis, Strategy and Performance",
-    "credit": "3",
-    "instructors": [
-      {
-        "name": "Kaushik Roy",
-        "role": "CC",
-        "email": "kaushik@iimcal.ac.in",
-        "directory_name": "Kaushik Roy",
-        "match_confidence": 1.0
       },
       {
-        "name": "Ranjan Das",
+        "name": "Partha Ray",
         "role": "VF",
         "email": null,
         "directory_name": null,

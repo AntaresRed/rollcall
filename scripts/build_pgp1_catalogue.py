@@ -3,7 +3,10 @@
 Build the PGP1 (first year) catalogue.
 
     python3 scripts/build_pgp1_catalogue.py \
-        "data/PGP1 term 2.xlsx" src/data/catalogue-pgp1.json
+        "../rollcall-resources/PGP1 term 2.xlsx" src/data
+
+Given a folder, it writes catalogue-pgp1-2028-term-ii.json there (see
+build_catalogue.catalogue_filename).
 
 A sibling of build_catalogue.py rather than a branch inside it. The two
 workbooks share almost nothing:
@@ -43,6 +46,7 @@ expected to be stable, but the institute has reissued sheets before.
 import collections
 import difflib
 import json
+import os
 import re
 import sys
 from datetime import date
@@ -522,11 +526,18 @@ def build(path, directory_path, cohort_year):
 
 if __name__ == "__main__":
     src = sys.argv[1] if len(sys.argv) > 1 else "data/PGP1 term 2.xlsx"
-    dest = sys.argv[2] if len(sys.argv) > 2 else "src/data/catalogue-pgp1.json"
+    # A folder (the default) gets catalogue-pgp1-<year>-term-<n>.json. The
+    # naming rule is the one thing shared with build_catalogue.py, so the two
+    # years' files can't drift into different schemes.
+    dest = sys.argv[2] if len(sys.argv) > 2 else "src/data"
     directory = sys.argv[3] if len(sys.argv) > 3 else "src/data/directory.json"
     cohort = int(sys.argv[4]) if len(sys.argv) > 4 else 2028
 
     catalogue, fuzzy, unused = build(src, directory, cohort)
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from build_catalogue import resolve_dest
+    dest = resolve_dest(dest, catalogue["term"], cohort)
     hit, missed = attach_emails(catalogue["courses"], directory)
 
     with open(dest, "w", encoding="utf-8", newline="\n") as fh:

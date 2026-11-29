@@ -52,13 +52,13 @@ import { courseKey as appCourseKey, oltCourse, pairSessions, compareWithOlt } fr
 import { AVATARS, avatarByKey, avatarSvg, avatarSrc, usableExclusive, exclusiveSrc } from "../src/lib/avatars.js";
 import { defaultHalves, halfShown, rowsForHalves, coursesForHalves, courseHalf,
   gridHasHalves, profileHasHalves, loadHalves, saveHalves } from "../src/lib/halves.js";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import catalogue from "../src/data/catalogue.json";
+import catalogue from "../src/data/catalogue-pgp2-2027-term-vi.json";
 import porJson from "../src/data/por.json";
 import tuckJson from "../src/data/tuck.json";
 import { MEDICAL, PLACES, HOSTELS as CAMPUS_HOSTELS, hostelTab, dayName } from "../src/lib/campus.js";
-import cataloguePgp1 from "../src/data/catalogue-pgp1.json";
+import cataloguePgp1 from "../src/data/catalogue-pgp1-2028-term-ii.json";
 
 let fail = 0;
 const check = (name, cond) => {
@@ -387,25 +387,21 @@ check("attendanceKey normalises seconds",
 
 console.log("\nper-meeting phase (catalogue)");
 try {
-  const meob = catalogue.courses.find((c) => c.code === "MEOB");
-  check("MEOB exists", Boolean(meob));
-  if (meob) {
-    const meetings = meob.sections.A;
-    // Thu (post-mid only), Fri (unmarked in the grid -> applies both
-    // halves, so one entry rather than a duplicate per phase), Sat
-    // (pre-mid only). Auto-detected from the grid's own phase markers,
-    // not a hand-written override.
-    check("MEOB has 3 meetings", meetings.length === 3);
-    check("exactly one pre_mid and one post_mid tagged meeting",
-      meetings.filter((m) => m.phase === "pre_mid").length === 1 &&
-      meetings.filter((m) => m.phase === "post_mid").length === 1);
-    check("the Friday meeting carries no phase (runs all term)",
-      meetings.find((m) => m.day === 5)?.phase === undefined);
-    check("course-level phase is full, not pre/post",
-      meob.phase === "full");
-    check("3 credits / 20 classes since it spans the whole term",
-      meob.credits === 3 && meob.total_classes === 20);
-  }
+  // Rules that hold for any term's grid. This used to follow one Term V
+  // course (MEOB) through the build, and Term VI has no course like it — a
+  // check pinned to a real row stops testing anything once the row is gone.
+  const meetingsOf = (c) => Object.values(c.sections ?? {}).flat();
+  // A course that meets in both halves on different days carries the phase
+  // on each meeting; one that meets in a single half carries it on the
+  // course. Both at once would be read twice by the alert sweep.
+  check("a meeting tagged with a half belongs to a full-term course",
+    catalogue.courses.every((c) => c.phase === "full" || meetingsOf(c).every((m) => !m.phase)));
+  check("a half-term course is 1.5 credits, 10 classes at 80%",
+    catalogue.courses.filter((c) => c.phase !== "full")
+      .every((c) => c.credits === 1.5 && c.total_classes === 10 && c.min_pct === 80));
+  check("a course's meetings are all on a weekday 1-7 at a published slot",
+    catalogue.courses.every((c) => meetingsOf(c).every((m) =>
+      m.day >= 1 && m.day <= 7 && catalogue.slots.includes(m.start))));
 } catch (err) {
   fail++; console.log("  FAIL catalogue check -> " + err.message);
 }
@@ -521,9 +517,22 @@ check("a nonsense search finds nothing", searchRooms("zzzznope").length === 0);
       }
     }
   }
+  // Rooms shipped without directions on purpose, and why. Each must still be
+  // on a grid and still lack directions: once one is added to the workbook,
+  // or the course goes, its entry fails here until it is deleted.
+  const UNMAPPED = {
+    // Applied Imagination, Term VI. In the UFO Building opposite NH, which
+    // the rooms workbook has no building (or Maps link) for yet. 2026-11-29.
+    MCHV: "UFO Building, opposite NH",
+  };
   const lost = [...published].filter((v) => !venueNote(v));
-  if (lost.length) console.log("       no directions: " + lost.join(", "));
-  check("every class venue has directions", published.size > 0 && lost.length === 0);
+  const unexpected = lost.filter((v) => !(v in UNMAPPED));
+  const stale = Object.keys(UNMAPPED).filter((v) => !published.has(v) || venueNote(v));
+  if (unexpected.length) console.log("       no directions: " + unexpected.join(", "));
+  if (stale.length) console.log("       drop from UNMAPPED: " + stale.join(", "));
+  check("every class venue has directions, bar the known gaps",
+    published.size > 0 && unexpected.length === 0);
+  check("and every known gap is still one", stale.length === 0);
 }
 
 console.log("");
@@ -744,6 +753,44 @@ console.log("what the section reports");
 
   survives("nothing reported", () => rescheduleProposals(classes, null, undefined));
   survives("no classes", () => rescheduleProposals([], null, [report]));
+}
+
+console.log("");
+console.log("catalogue file names");
+{
+  // The file is what an admin picks on the upload screen, so it names the
+  // batch and the term. Mirrors catalogue_filename in build_catalogue.py:
+  // terms I-III are PGP1, IV-VI PGP2.
+  const ROMAN = { i: 1, v: 5, x: 10 };
+  const nameFor = (cat) => {
+    const m = /\bTERM[-\s]*([IVX]+)\s*:/i.exec(cat?.term ?? "");
+    if (!m || !cat.cohort_year) return null;
+    const r = m[1].toLowerCase();
+    let n = 0;
+    for (let i = 0; i < r.length; i++) n += ROMAN[r[i]] < (ROMAN[r[i + 1]] ?? 0) ? -ROMAN[r[i]] : ROMAN[r[i]];
+    return `catalogue-pgp${n <= 3 ? 1 : 2}-${cat.cohort_year}-term-${r}.json`;
+  };
+  check("the rule names Term VI for 2027",
+    nameFor({ term: "TERM-VI: AY 2026-2027", cohort_year: 2027 }) === "catalogue-pgp2-2027-term-vi.json");
+  check("and Term II for 2028",
+    nameFor({ term: "TERM-II: AY 2026-2027", cohort_year: 2028 }) === "catalogue-pgp1-2028-term-ii.json");
+  check("and Term IV as a second-year term",
+    nameFor({ term: "TERM-IV: AY 2027-2028", cohort_year: 2029 }) === "catalogue-pgp2-2029-term-iv.json");
+
+  const dir = path.join(process.cwd(), "src/data");
+  const files = readdirSync(dir).filter((f) => f.startsWith("catalogue") && f.endsWith(".json"));
+  const cats = files.map((f) => ({ f, cat: JSON.parse(readFileSync(path.join(dir, f), "utf8")) }));
+  const misnamed = cats.filter(({ f, cat }) => nameFor(cat) !== f).map(({ f }) => f);
+  if (misnamed.length) console.log("       misnamed: " + misnamed.join(", "));
+  check("every bundled catalogue is named for its batch and term",
+    files.length > 0 && misnamed.length === 0);
+  // A new term's build lands beside last term's file; the old one has to go,
+  // and the app's import move with it, or the bundle keeps last term.
+  const perCohort = {};
+  for (const { f, cat } of cats) (perCohort[cat.cohort_year] ??= []).push(f);
+  const doubled = Object.values(perCohort).filter((fs) => fs.length > 1).flat();
+  if (doubled.length) console.log("       one batch, two files: " + doubled.join(", "));
+  check("one catalogue per batch", doubled.length === 0);
 }
 
 console.log("");

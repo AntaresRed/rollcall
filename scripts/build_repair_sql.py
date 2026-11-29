@@ -2,7 +2,7 @@
 """
 Generate supabase/repair-stale-classes.sql from the catalogue.
 
-    python3 scripts/build_repair_sql.py src/data/catalogue.json \
+    python3 scripts/build_repair_sql.py src/data/catalogue-pgp2-2027-term-vi.json \
         supabase/repair-stale-classes.sql
 
 Why this exists: saveTimetable used to only insert and delete, never update, so
@@ -173,6 +173,6 @@ def main(src, dest):
 
 if __name__ == "__main__":
     main(
-        sys.argv[1] if len(sys.argv) > 1 else "src/data/catalogue.json",
+        sys.argv[1] if len(sys.argv) > 1 else "src/data/catalogue-pgp2-2027-term-vi.json",
         sys.argv[2] if len(sys.argv) > 2 else "supabase/repair-stale-classes.sql",
     )

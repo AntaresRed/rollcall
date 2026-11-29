@@ -45,6 +45,15 @@ the Gmail-draft leave mail for everyone (GOOGLE-SIGNIN.md §5). To look at a scr
 Workbook in `../rollcall-resources/` → `scripts/build_<x>.py` → `src/data/<x>.json`.
 
 - Build to a temp path first, diff it against the current JSON, then copy it in.
+- **Catalogues are named for their batch and term:**
+  `src/data/catalogue-pgp<1|2>-<graduating year>-term-<roman>.json`, e.g.
+  `catalogue-pgp2-2027-term-vi.json` (terms I-III are PGP1, IV-VI PGP2). Give
+  `build_catalogue.py` / `build_pgp1_catalogue.py` a folder and they name the
+  file from the sheet's heading (`catalogue_filename`). That file is what gets
+  uploaded in Schedule admin. At a new term, delete last term's file and move
+  the imports in `src/lib/catalogue.js` (PGP2), `test/logic.mjs` and
+  `test/smoke.jsx` to the new one; `test/logic.mjs` fails on a misnamed file
+  or two files for one batch.
 - **Corrections are declarative tables inside the build scripts, and each is
   verified on every run:** `CORRECTIONS` / `ADDITIONS` / `EXTRA_DATASETS` in
   `build_por.py`, `SECTIONS` / `SPLITS` / `NOT_SPLIT` / `SPELLING` in `build_tuck.py`,

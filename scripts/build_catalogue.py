@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """
-Build RollCall's course catalogue from the official IIM Calcutta Term V
-spreadsheet.
+Build RollCall's course catalogue from the official IIM Calcutta term
+spreadsheet (Term V, then Term VI — the two lay a cell out differently).
 
     python3 scripts/build_catalogue.py \
-        data/Class_Schedule_Term-V_AY-2026-27.xlsx \
-        src/data/catalogue.json \
-        data/overrides.json
+        "../rollcall-resources/<Class Schedule for Term-VI ...>.xlsx" \
+        src/data \
+        data/overrides.json data/faculty.json 2027
+
+Given a folder, it writes catalogue-pgp2-2027-term-vi.json there, named from
+the sheet's heading (catalogue_filename). Given a file path, that path.
 
 The workbook has three kinds of sheet:
 
-  "Class Schedule Term-V"  the weekly grid: day rows x time-slot columns
-  "Calendar (Term-V)"      term dates and the periods with no classes
+  the weekly grid          day rows x time-slot columns ("Class Schedule
+                           Term-V (AY 2026)", "Term-VI (62)")
+  "Calendar (...)"         term dates and the periods with no classes
   per-course sheets        courses that run on fixed dates instead of weekly,
                            because visiting faculty teach in blocks
 
@@ -49,6 +53,20 @@ CREDIT_RULES = {
     1.5: {"total_classes": 10, "min_pct": 80},
 }
 
+# Codes this batch's earlier terms already used, by the term being built. A
+# course code links a saved class row to the catalogue — its instructors, its
+# room, publish_catalogue's repairs — and last term's rows outlive last term.
+# Without this, Term VI's Cybersecurity for Business took "CB", which was
+# Term V's Consumer Behaviour.
+EARLIER_TERM_CODES = {
+    "TERM-VI: AY 2026-2027": {
+        "AP", "BM", "CB", "CCM", "CRA", "CMLSE", "DTDPS", "EVIB", "FRM", "FIM",
+        "IASP", "ISTPCM", "IMC", "LSCM", "MSO", "MEIIP", "MDT", "MDIO", "MGC",
+        "MR", "MTO", "MTISI4", "MDAA", "MTCI", "MBPC", "MEOB", "NPSM", "SNA",
+        "SDSBA", "SDMIB", "ECS", "ODSHEB",
+    },
+}
+
 GRID_SHEET = "Class Schedule"
 CALENDAR_SHEET = "Calendar"
 
@@ -57,6 +75,14 @@ CALENDAR_SHEET = "Calendar"
 # "Part", so the word after "term" is optional rather than assumed absent.
 PHASE_RE = re.compile(r"\(\s*(pre|post)[-\s]?mid[-\s]?term(?:\s+\w+)?\s*\)", re.I)
 SECTION_RE = re.compile(r"-([AB])\s*$")
+# Term VI writes the section as its own bracket, "Course (Sec-B) (Faculty)",
+# where Term V suffixed it, "Course-B (Faculty)". Left alone, the bracket
+# would be read as the instructor group and both sections merged into one.
+SECTION_PAREN_RE = re.compile(r"\(\s*Sec(?:tion)?[-.\s]*([AB])\s*\)", re.I)
+# "TERM-VI:  AY 2026 - 2027" in the grid's heading. The label is what
+# publish_catalogue matches a term on, so it has to come from the sheet:
+# a hardcoded one would file the next term's dates over this one's.
+TERM_LABEL_RE = re.compile(r"\bTERM[-\s]*([IVX]+)\s*:\s*AY\s*(\d{4})\s*-\s*(\d{4})", re.I)
 CREDIT_RE = re.compile(r"([\d.]+)\s*(?:Cr|Credit)", re.I)
 TIME_RE = re.compile(
     r"(\d{1,2}):(\d{2})\s*(?:(am|pm))?\s*-\s*(\d{1,2}):(\d{2})\s*(am|pm)?", re.I
@@ -64,6 +90,32 @@ TIME_RE = re.compile(
 
 
 # ---------------------------------------------------------------- helpers
+
+ROMAN = {"i": 1, "v": 5, "x": 10}
+
+
+def catalogue_filename(term_label: str, cohort: int) -> str:
+    """'TERM-VI: AY 2026-2027', 2027 -> 'catalogue-pgp2-2027-term-vi.json'.
+
+    The file is what an admin picks on the upload screen and what its list of
+    uploads shows, so it names the batch and the term: two years' schedules
+    called catalogue.json were one wrong click apart. Terms I-III are PGP1,
+    IV-VI PGP2. test/logic.mjs checks every bundled file against this rule —
+    change the two together."""
+    m = TERM_LABEL_RE.search(term_label or "")
+    if not m:
+        raise SystemExit(f"can't name a catalogue for term {term_label!r}")
+    roman = m.group(1).lower()
+    n = sum(-ROMAN[c] if ROMAN[c] < ROMAN.get(nxt, 0) else ROMAN[c]
+            for c, nxt in zip(roman, roman[1:] + " "))
+    return f"catalogue-pgp{1 if n <= 3 else 2}-{cohort}-term-{roman}.json"
+
+
+def resolve_dest(dest: str, term_label, cohort: int) -> str:
+    """A folder gets the file named for its term; a file path is used as given
+    (a temp build to diff against, say)."""
+    return os.path.join(dest, catalogue_filename(term_label, cohort)) if os.path.isdir(dest) else dest
+
 
 def norm(text) -> str:
     return re.sub(r"\s+", " ", str(text or "")).strip()
@@ -129,6 +181,12 @@ def parse_cell(text):
         phase = "pre_mid" if found.group(1).lower() == "pre" else "post_mid"
         raw = norm(PHASE_RE.sub(" ", raw))
 
+    section = "A"
+    sec = SECTION_PAREN_RE.search(raw)
+    if sec:
+        section = sec.group(1).upper()
+        raw = norm(SECTION_PAREN_RE.sub(" ", raw))
+
     open_idx = raw.find("(")
     if open_idx == -1:
         name, venue = raw, ""
@@ -146,13 +204,30 @@ def parse_cell(text):
         venue = raw[close_idx + 1:] if close_idx is not None else ""
 
     name = norm(name)
-    section = "A"
     sec = SECTION_RE.search(name)
     if sec:
         section = sec.group(1)
         name = norm(SECTION_RE.sub("", name))
 
-    return name, section, phase, norm(venue).strip(" ,/")
+    return name, section, phase, unbracket(norm(venue).strip(" ,/"))
+
+
+def unbracket(venue: str) -> str:
+    """'(N-22)' -> 'N-22'. Term VI brackets every room; Term V wrote it bare.
+    Only a bracket around the whole thing goes — 'Amphi (West-100)' is the
+    room's name, not a wrapper.
+
+    A run of brackets is the room last: in "Competitive Marketing Strategy
+    (with simulation) (Suren) (FinLab)" the first bracket is part of the
+    title, so what follows it is "(Suren) (FinLab)"."""
+    groups = re.fullmatch(r"(?:\([^()]*\)\s*)+", venue) and re.findall(r"\(([^()]*)\)", venue)
+    return norm(groups[-1]) if groups else venue
+
+
+def match_key(name: str) -> str:
+    """Grid and detail sheet spell one course differently — "Signs, Symbols"
+    and "Signs,Symbols" — so names are compared on letters and digits only."""
+    return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
 # ---------------------------------------------------------------- sheets
@@ -206,7 +281,9 @@ def parse_calendar(ws):
     for row in ws.iter_rows(values_only=True):
         cells = [norm(c) for c in row]
         if len(cells) >= 2 and cells[0] and cells[1]:
-            text[cells[0].lower()] = cells[1]
+            # "Pre-Mid Term classes" (Term VI) and "Pre Mid Term classes"
+            # (Term V) are the same row.
+            text[re.sub(r"[-\s]+", " ", cells[0].lower())] = cells[1]
 
     def span(fragment):
         for k, v in text.items():
@@ -215,10 +292,15 @@ def parse_calendar(ws):
         return ""
 
     def dates_in(s):
-        year = re.search(r"(20\d{2})", s)
-        year = int(year.group(1)) if year else date.today().year
+        # Each date takes the first year written after it. One year for the
+        # whole string read Term VI's "November 30, 2026 - January 03, 2027"
+        # as ending in January 2026, before it began.
+        years = [(m.start(), int(m.group(1))) for m in re.finditer(r"(20\d{2})", s)]
+        fallback = years[-1][1] if years else date.today().year
         out = []
-        for month_name, day in re.findall(r"([A-Z][a-z]+)\s+(\d{1,2})", s):
+        for found in re.finditer(r"([A-Z][a-z]+)\s+(\d{1,2})", s):
+            month_name, day = found.groups()
+            year = next((y for at, y in years if at > found.start()), fallback)
             try:
                 out.append(datetime.strptime(
                     f"{month_name} {day} {year}", "%B %d %Y").date().isoformat())
@@ -230,6 +312,7 @@ def parse_calendar(ws):
     for label, frag in [("Mid-term exams", "mid term exam"),
                         ("Summer placement", "summer placement"),
                         ("Puja vacation", "puja vacation"),
+                        ("Final placements", "final placement"),
                         ("End-term exams", "end term exam")]:
         d = dates_in(span(frag))
         if len(d) >= 2:
@@ -269,7 +352,7 @@ def parse_course_sheet(ws):
     for row in ws.iter_rows(values_only=True):
         cells = [norm(c) for c in row]
         if any(c.lower() == "venue" for c in cells):
-            venue = next((c for c in cells if c and c.lower() != "venue"), "")
+            venue = unbracket(next((c for c in cells if c and c.lower() != "venue"), ""))
             break
 
     sessions, current_date = [], None
@@ -301,15 +384,33 @@ def parse_course_sheet(ws):
 def build(xlsx_path):
     wb = openpyxl.load_workbook(xlsx_path, data_only=True)
 
-    grid_name = next(s for s in wb.sheetnames if s.startswith(GRID_SHEET))
     cal_name = next(s for s in wb.sheetnames if s.startswith(CALENDAR_SHEET))
+    # Term V called the grid "Class Schedule Term-V (AY 2026)"; Term VI calls
+    # it "Term-VI (62)". Failing a name, the grid is the sheet with a row of
+    # slot times as its header — no detail sheet has one.
+    grid_name = next((s for s in wb.sheetnames if s.startswith(GRID_SHEET)), None) or next(
+        (s for s in wb.sheetnames if s != cal_name and any(
+            sum(bool(re.fullmatch(r"\d{2}:\d{2}", norm(c))) for c in row) >= 3
+            for row in wb[s].iter_rows(max_row=15, values_only=True))),
+        None)
+    if grid_name is None:
+        raise SystemExit("no weekly grid sheet found")
     detail_names = [s for s in wb.sheetnames if s not in (grid_name, cal_name)]
+
+    term_label = None
+    for row in wb[grid_name].iter_rows(max_row=10, values_only=True):
+        for cell in row:
+            m = TERM_LABEL_RE.search(norm(cell))
+            if m and term_label is None:
+                term_label = f"TERM-{m.group(1).upper()}: AY {m.group(2)}-{m.group(3)}"
+    if term_label is None:
+        raise SystemExit(f"no 'TERM-<n>: AY <year> - <year>' heading in {grid_name!r}")
 
     entries = parse_grid(wb[grid_name])
     calendar = parse_calendar(wb[cal_name])
     details = [d for d in (parse_course_sheet(wb[n]) for n in detail_names) if d]
 
-    taken, by_name = set(), {}
+    taken, by_name = set(EARLIER_TERM_CODES.get(term_label, ())), {}
     entries_by_name = defaultdict(list)
     for e in entries:
         entries_by_name[e["name"]].append(e)
@@ -354,11 +455,12 @@ def build(xlsx_path):
 
     matched = []
     for d in details:
-        target = d["name"].lower()
+        target = match_key(d["name"])
         course = None
         for name, c in by_name.items():
-            if name.lower() == target or target.startswith(name.lower()[:28]) \
-               or name.lower().startswith(target[:28]):
+            key = match_key(name)
+            if key == target or target.startswith(key[:24]) \
+               or key.startswith(target[:24]):
                 course = c
                 break
         if not course:
@@ -374,7 +476,11 @@ def build(xlsx_path):
         course.update(CREDIT_RULES[d["credits"]])
         course["official_code"] = d["official_code"]
         course["schedule_type"] = "dates"
-        course["venue"] = d["venue"] or course.get("venue", "")
+        # The detail sheet's room wins, unless it is the grid's room spelled
+        # another way ("Amphi East 150" vs "Amphi East-150"): then the grid's
+        # spelling stays, so every course in that room reads the same.
+        if not (d["venue"] and match_key(d["venue"]) == match_key(course.get("venue", ""))):
+            course["venue"] = d["venue"] or course.get("venue", "")
         course["sections"] = {
             "A": [{"date": s["date"],
                    "day": date.fromisoformat(s["date"]).isoweekday(),
@@ -390,7 +496,7 @@ def build(xlsx_path):
         }
         courses.append(c)
 
-    return ({"term": "TERM-V: AY 2026-2027", "slots": list(SLOT_END.keys()),
+    return ({"term": term_label, "slots": list(SLOT_END.keys()),
              "calendar": calendar,
              "courses": sorted(courses, key=lambda c: c["name"].lower())},
             matched)
@@ -703,7 +809,9 @@ def apply_overrides(catalogue, overrides_path):
 
 if __name__ == "__main__":
     src = sys.argv[1] if len(sys.argv) > 1 else "data/Class_Schedule_Term-V_AY-2026-27.xlsx"
-    dest = sys.argv[2] if len(sys.argv) > 2 else "src/data/catalogue.json"
+    # A folder (the default) gets catalogue-pgp2-<year>-term-<n>.json, named
+    # from the sheet's own heading — see catalogue_filename.
+    dest = sys.argv[2] if len(sys.argv) > 2 else "src/data"
     overrides = sys.argv[3] if len(sys.argv) > 3 else "data/overrides.json"
     faculty = sys.argv[4] if len(sys.argv) > 4 else "data/faculty.json"
     # The batch this grid belongs to, by graduating year. Second years now;
@@ -712,7 +820,20 @@ if __name__ == "__main__":
 
     if os.path.exists(src):
         catalogue, matched = build(src)
+        dest = resolve_dest(dest, catalogue["term"], cohort)
         source_note = f"built from {src}"
+    elif os.path.isdir(dest):
+        # No sheet to read the term from: reapply over this batch's one file.
+        import glob
+        found = glob.glob(os.path.join(dest, f"catalogue-pgp*-{cohort}-term-*.json"))
+        if len(found) != 1:
+            raise SystemExit(f"{src} doesn't exist, and {dest} holds {len(found)} "
+                             f"catalogues for {cohort} — name the one to reapply over")
+        dest = found[0]
+        with open(dest, encoding="utf-8") as fh:
+            catalogue = json.load(fh)
+        matched = []
+        source_note = f"reapplied over existing {dest}"
     elif os.path.exists(dest):
         # Reapplying an amendment or a faculty match doesn't need the source
         # spreadsheet — the last build is already canonical, and both

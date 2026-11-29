@@ -330,6 +330,12 @@
           "description": "NAB first floor, on your right when you climb up the stairs, left if you come from lift."
         },
         {
+          "room": "P-2",
+          "floor": "1st",
+          "name": "FRTL 2",
+          "description": "NAB first floor, the FRTL lab (FRTL 2)."
+        },
+        {
           "room": "Amphi 250",
           "floor": "1st",
           "name": "",
@@ -1714,6 +1720,7 @@
   "aliases": {
     "Amphi (East-150)": "Amphi 150E",
     "Amphi (West-100)": "Amphi 100W",
-    "225": "CR-1"
+    "225": "CR-1",
+    "FinLab": "P-2"
   }
 }

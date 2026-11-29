@@ -179,15 +179,16 @@ Four recurring tasks, roughly in order of how often each comes up.
 2. From a computer with this repository and Python installed, run:
 
    ```bash
-   python scripts/build_catalogue.py path/to/NewSchedule.xlsx src/data/catalogue.json data/overrides.json
+   python scripts/build_catalogue.py path/to/NewSchedule.xlsx src/data data/overrides.json data/faculty.json 2027
    ```
 
-   This turns the spreadsheet into `catalogue.json` — the file the next step
+   This turns the spreadsheet into a catalogue file named for the batch and
+   term, e.g. `catalogue-pgp2-2027-term-vi.json` — the file the next step
    actually uploads. It prints a summary (course count, anything it couldn't
    confidently match) when it finishes.
 3. Sign in to the portal with the admin account → **Profile → Schedule
    admin**.
-4. Under **Upload**, choose the `catalogue.json` just produced. The screen
+4. Under **Upload**, choose the catalogue file just produced. The screen
    checks it immediately and shows a summary — course count, meeting count,
    term dates. If it's rejected, the exact problem is listed (e.g. "course AP
    has no sections"). **Nothing has changed yet at this point** — an upload
@@ -270,13 +271,13 @@ specifically.
 ## 7. Handle it yourself, or bring in a developer?
 
 **You can do these without touching code:**
-- Publish a new term schedule, once `catalogue.json` exists (§4a, from step 3
+- Publish a new term schedule, once its catalogue file exists (§4a, from step 3
   onward)
 - Grant a new admin (§4b)
 - Diagnose a sign-in complaint (§5)
 
 **These need a developer:**
-- Turning the institute's spreadsheet into `catalogue.json` (§4a, step 2 —
+- Turning the institute's spreadsheet into a catalogue file (§4a, step 2 —
   one command, but it needs Python and a terminal)
 - Updating the faculty directory (§4c — needs a git commit and push)
 - Any change to how a screen looks, reads, or behaves
