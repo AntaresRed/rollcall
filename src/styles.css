@@ -964,11 +964,15 @@ select:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
   color: var(--signal);
 }
 
+/* Flush with the bottom of the screen. Both pickers replace the whole app,
+   tab bar included, so the 58px this used to leave for one was a gap the
+   list scrolled through underneath the button. The safe-area inset goes in
+   the padding instead, so the paper runs down behind the home indicator. */
 .save-dock {
   position: sticky;
-  bottom: calc(58px + env(safe-area-inset-bottom));
+  bottom: 0;
   background: linear-gradient(to top, var(--paper) 72%, transparent);
-  padding: 16px 0 8px;
+  padding: 16px 0 calc(12px + env(safe-area-inset-bottom));
   margin-top: 8px;
   text-align: center;
 }
