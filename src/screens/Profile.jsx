@@ -23,6 +23,8 @@ let exclusiveCache = { email: null, rows: [] };
  */
 export default function Profile({
   session, classes, attendance, onChangeCourses, onSignOut,
+  // The catalogue's kind, so the button names the picker it opens.
+  pickKind,
   // Needed so the budgets count only marks on sessions that were held — the
   // same count the breakdown shows.
   term = null, now, overrides = [],
@@ -215,7 +217,9 @@ export default function Profile({
         )}
         {onChangeCourses && (
           <button className="btn ghost block" onClick={onChangeCourses}>
-            Change my courses
+            {/* Nothing to change before the first pick. */}
+            {classes?.length ? "Change my courses"
+              : `Pick my ${pickKind === "sections" ? "section" : "courses"}`}
           </button>
         )}
         {onSignOut && (

@@ -143,6 +143,11 @@ const cases = [
   ["SignIn / rejected domain", <SignIn key="si2" error={{ kind: "domain", message: "Nope." }} />],
   ["Today", <Today key="t" occurrences={occ} attendance={attendance} now={now} onMark={noop} />],
   ["Today / empty", <Today key="te" occurrences={[]} attendance={[]} now={now} onMark={noop} />],
+  // Before anything is picked: the reminder, by course and by section.
+  ["Today / nothing picked", <Today key="tnp" occurrences={[]} attendance={[]} now={now} onMark={noop}
+      noCourses pickKind="courses" onPickCourses={noop} />],
+  ["Today / no section picked", <Today key="tns" occurrences={[]} attendance={[]} now={now} onMark={noop}
+      noCourses pickKind="sections" onPickCourses={noop} />],
   ["Timetable", <Timetable key="tt" classes={classes} now={now} term={term} overrides={overrides} onShowCalendar={noop} onReschedule={noop} />],
   ["Timetable / the section reports a move", <Timetable key="ttc" classes={classes} now={now} term={term}
     overrides={overrides} consensus={consensus} onShowCalendar={noop} onReschedule={noop} onMove={noop} />],
@@ -160,6 +165,11 @@ const cases = [
       overrides={overrides} onShowCalendar={noop} onReschedule={noop} onShowBreakdown={noop}
       onShowAttendance={noop} oltSync oltMismatches={2} />],
   ["Timetable / empty", <Timetable key="tte" classes={[]} now={now} term={term} />],
+  ["Timetable / nothing picked", <Timetable key="ttnp" classes={[]} now={now} term={term}
+      onShowCalendar={noop} onReschedule={noop} onShowBreakdown={noop} onShowAttendance={noop}
+      pickKind="courses" onPickCourses={noop} />],
+  ["Timetable / no section picked", <Timetable key="ttns" classes={[]} now={now} term={term}
+      onShowCalendar={noop} pickKind="sections" onPickCourses={noop} />],
   ["Timetable / both halves ticked", <Timetable key="tth2" classes={classes} now={now} term={term}
       halvesInitial={{ pre: true, post: true }} />],
   // Only a half-term course, and its half unticked: nothing left to draw.
@@ -203,6 +213,8 @@ const cases = [
       classes={classes} attendance={attendance} onChangeCourses={noop} onSignOut={noop} />],
   ["Profile / no session", <Profile key="ps" session={null}
       classes={[]} attendance={[]} onChangeCourses={noop} onSignOut={noop} />],
+  ["Profile / no section picked", <Profile key="pnsp" session={{ user: { email: "x@email.iimcal.ac.in", user_metadata: {} } }}
+      classes={[]} attendance={[]} pickKind="sections" onChangeCourses={noop} onSignOut={noop} />],
   // The animal DP: picked, picking, and a key from a newer build, which
   // must fall back to the Google photo rather than a blank circle.
   ["Profile / animal DP", <Profile key="pav" session={{ user: { email: "a2027@email.iimcal.ac.in", user_metadata: {} } }}
@@ -497,6 +509,27 @@ for (const [name, el] of cases) {
   } catch (err) {
     failed++;
     console.log("  FAIL " + name + "\n       " + (err.stack || err.message).split("\n").slice(0, 3).join("\n       "));
+  }
+}
+
+// The reminder's wording and what stands under it, checked rather than only
+// rendered: a section picker named "courses", or Edit Attendance offered with
+// no classes, would render perfectly well.
+const markupOf = (name) => renderToStaticMarkup(cases.find(([n]) => n === name)[1]);
+const expectations = [
+  ["Today / nothing picked", "Pick your courses", true],
+  ["Today / no section picked", "Pick your section", true],
+  ["Today / no section picked", "No classes scheduled", false],
+  ["Timetable / nothing picked", "Term calendar", true],
+  ["Timetable / nothing picked", "Edit Attendance", false],
+  ["Timetable / nothing picked", "Reschedule Classes", false],
+  ["Timetable / no section picked", "Pick your section", true],
+  ["Profile / no section picked", "Pick my section", true],
+];
+for (const [name, text, wanted] of expectations) {
+  if (markupOf(name).includes(text) !== wanted) {
+    failed++;
+    console.log(`  FAIL ${name}\n       ${wanted ? "missing" : "should not show"} "${text}"`);
   }
 }
 

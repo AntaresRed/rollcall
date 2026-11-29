@@ -6,6 +6,7 @@ import {
 } from "../lib/api";
 import { HALF_LABEL, gridHasHalves, rowsForHalves } from "../lib/halves";
 import HalfTicks, { useHalves } from "./HalfTicks";
+import PickReminder from "./PickReminder";
 
 const fmtWhen = (iso) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, {
@@ -26,6 +27,8 @@ export default function Timetable({
   // Classes OLT and the student have marked differently; any at all puts a
   // red mark on the button that leads to the list of them.
   oltMismatches = 0,
+  // What the reminder offers before anything is picked. See PickReminder.
+  pickKind, onPickCourses,
   // Stands in for the remembered Pre MT / Post MT ticks in the smoke test.
   halvesInitial,
 }) {
@@ -117,11 +120,21 @@ export default function Timetable({
     return map;
   }, [shown]);
 
+  // Only the term calendar under it: the other three act on the student's own
+  // classes, and with none they would open on empty screens. The calendar's
+  // dates are the term's, picked or not.
   if (!classes.length) {
     return (
       <>
         <div className="eyebrow">Timetable</div>
-        <div className="empty">Pick your courses and your grid appears here.</div>
+        <PickReminder kind={pickKind} where="timetable" onPick={onPickCourses} />
+        {onShowCalendar && (
+          <div className="tt-actions">
+            <button className="btn ghost" onClick={onShowCalendar}>
+              Term calendar
+            </button>
+          </div>
+        )}
       </>
     );
   }

@@ -1,13 +1,18 @@
 import { useMemo } from "react";
 import { DAY_LONG, PHASE_LABEL, pretty, toMinutes, weekdayOf, isoDate, venueOf } from "../lib/api";
 import VenueChip from "./VenueChip";
+import PickReminder from "./PickReminder";
 
 /**
  * `occurrences` arrive already resolved by the caller: term windows, breaks
  * and any rescheduling applied, each carrying its effective time. This screen
  * only has to render them.
  */
-export default function Today({ occurrences, attendance, now, onMark, readOnly = false }) {
+export default function Today({
+  occurrences, attendance, now, onMark, readOnly = false,
+  // Nothing picked yet: not the same as a day off, and it must not read as one.
+  noCourses = false, pickKind, onPickCourses,
+}) {
   const today = weekdayOf(now);
   const date = isoDate(now);
   const nowMins = now.getHours() * 60 + now.getMinutes();
@@ -29,6 +34,15 @@ export default function Today({ occurrences, attendance, now, onMark, readOnly =
   const nextIndex = list.findIndex(({ cls }) => toMinutes(cls.end_time) > nowMins);
 
   const clock = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+  if (noCourses) {
+    return (
+      <>
+        <div className="eyebrow">{DAY_LONG[today]}</div>
+        <PickReminder kind={pickKind} where="today" onPick={onPickCourses} full />
+      </>
+    );
+  }
 
   if (!list.length) {
     return (

@@ -665,6 +665,45 @@ select:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
   font-size: 14px;
 }
 
+/* Before anything is picked. In the signal colours rather than the dashed
+   empty box: an empty box says "nothing here", and this is something to do. */
+.pick-reminder {
+  background: var(--signal-wash);
+  border: 1px solid #F6CFE2;
+  border-radius: var(--r);
+  padding: 22px 18px;
+  text-align: center;
+}
+/* Today has nothing else to show, so the reminder takes the page. */
+.pick-reminder.full {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 55vh;
+  padding: 32px 22px;
+}
+.pick-reminder h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.pick-reminder.full h2 { font-size: 24px; }
+.pick-reminder p {
+  margin: 0 auto;
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+.btn.pick-reminder-go {
+  margin-top: 16px;
+  min-width: 200px;
+  background: var(--signal);
+  border-color: var(--signal);
+}
+.btn.pick-reminder-go:hover { background: var(--signal-deep); border-color: var(--signal-deep); }
+
 /* ---------- onboarding ---------- */
 
 .intro { padding: 40px 0 0; }

@@ -665,8 +665,9 @@ export default function App() {
    * something ends up looking like it is hugging the bar.
    */
   // Held as state rather than a ref so the second effect can depend on it:
-  // the bar mounts well after the first render — sign-in and the course
-  // picker come first — and a ref gives an effect nothing to wait for.
+  // the bar mounts well after the first render — sign-in comes first, and the
+  // course picker takes it away while open — and a ref gives an effect
+  // nothing to wait for.
   const [nav, setNav] = useState(null);
 
   // Measured after every render, which is what this has always done. The
@@ -876,25 +877,29 @@ export default function App() {
     );
   }
 
-  // ---- onboarding ----
-  if (!viewAs && (!classes.length || editing)) {
+  // ---- the course picker ----
+  // Only when asked for. It used to open by itself while nothing was saved,
+  // and stay until something was; now a student with nothing picked lands on
+  // Today like anyone else, with a reminder there and on the Timetable.
+  if (!viewAs && editing) {
     const finish = async (saved) => {
       setClasses(saved);
       pickerDirty.current = false;
       setEditing(false);
-      // First run has nowhere to go back to, so Today is the right landing.
       setTab(returnTab ?? "today");
       setReturnTab(null);
+      // The first save is the moment alerts first mean something, so they
+      // are offered then rather than to someone with no classes to alert on.
       if (!(await alertsActive())) await turnOnAlerts();
     };
 
     return (
       <div className="shell">
-        {/* No way back on first run: there is no app behind this screen yet,
-            and an arrow that leads nowhere is worse than none. */}
+        {/* Always a way back now, first pick included: there is an app
+            behind this screen whether or not anything has been saved. */}
         <Masthead
           now={now}
-          onBack={editing && classes.length ? leaveEditing : null}
+          onBack={leaveEditing}
           backLabel="Back without saving"
         />
         <ScreenBoundary>
@@ -930,6 +935,13 @@ export default function App() {
   // to a laptop would just make the lines long. The masthead widens with it
   // so its contents stay lined up with the page.
   const gridView = tab === "timetable" && !subScreen;
+  // Nothing picked. Viewing as another year always has the catalogue's
+  // classes, so this is only ever the student's own state.
+  const noCourses = !viewClasses.length;
+  // Hidden until something is picked: with no classes there is nothing to
+  // alert about, and stacked over the reminder it would compete with the one
+  // thing worth doing first. The first save offers alerts anyway.
+  const alertsBanner = !alerts && pushSupported() && !noCourses;
   return (
     <>
       <Masthead
@@ -949,9 +961,9 @@ export default function App() {
         {/* Only one banner may say "add this to your home screen". The alerts
             banner already does when that is why alerts are off, and two of
             them stacked reads as a bug rather than as emphasis. */}
-        {!(!alerts && pushSupported() && iosNeedsInstall) && <InstallBanner />}
+        {!(alertsBanner && iosNeedsInstall) && <InstallBanner />}
 
-        {!alerts && pushSupported() && (
+        {alertsBanner && (
           <div className={`banner${iosNeedsInstall ? " warn" : ""}`}>
             {iosNeedsInstall ? (
               <p>
@@ -984,6 +996,9 @@ export default function App() {
             now={now}
             onMark={mark}
             readOnly={readOnly}
+            noCourses={noCourses}
+            pickKind={catalogueKind()}
+            onPickCourses={startOver}
           />
         )}
         {tab === "timetable" && subScreen === "calendar" && (
@@ -1109,6 +1124,8 @@ export default function App() {
             // promises OLT Sync when the screen has it.
             oltSync={isTester && !readOnly}
             oltMismatches={oltCheck?.mismatches.length ?? 0}
+            pickKind={catalogueKind()}
+            onPickCourses={readOnly ? null : startOver}
           />
         )}
         {tab === "profile" && !subScreen && (
@@ -1122,6 +1139,7 @@ export default function App() {
             now={now}
             overrides={viewOverrides}
             onChangeCourses={readOnly ? null : startOver}
+            pickKind={catalogueKind()}
             onSignOut={handleSignOut}
             onScheduleAdmin={isAdmin && !readOnly ? () => openSub("admin") : null}
             onPorDashboard={isAdmin && !readOnly ? () => openSub("pordash") : null}
