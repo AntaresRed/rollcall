@@ -975,6 +975,12 @@ select:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
   padding: 16px 0 calc(12px + env(safe-area-inset-bottom));
   margin-top: 8px;
   text-align: center;
+  /* Its own compositing layer. On an Android phone the button's count was
+     seen lagging a tap behind — the course row showed its tick, the button
+     still said the old number — so the state was right and the stuck dock
+     simply wasn't repainted. A layer of its own is repainted whenever its
+     contents change. */
+  will-change: transform;
 }
 
 .sr-only {
