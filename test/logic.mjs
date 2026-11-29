@@ -7,7 +7,7 @@ import {
 } from "../src/lib/api.js";
 import { facultyDirectory, facultyCount } from "../src/lib/directory.js";
 import { BUILDINGS, findRoom, venueNote, searchRooms, floorsOf, roomKey } from "../src/lib/rooms.js";
-import { validateCatalogue, diffCatalogues, setActiveCatalogue, activeCatalogue } from "../src/lib/catalogue.js";
+import { validateCatalogue, diffCatalogues, setActiveCatalogue, activeCatalogue, publishedMessage } from "../src/lib/catalogue.js";
 import { hostels, bundledHostel, MEALS, weekOf, todayName, hostelById } from "../src/lib/menu.js";
 import { validateDayMess, cleanDayMess, datasetsFrom, datasetTitle, KINDS, WEEK, MSG,
   publishErrorMessage, notSetUp, loadErrorMessage, NOT_SET_UP } from "../src/lib/datasets.js";
@@ -791,6 +791,28 @@ console.log("catalogue file names");
   const doubled = Object.values(perCohort).filter((fs) => fs.length > 1).flat();
   if (doubled.length) console.log("       one batch, two files: " + doubled.join(", "));
   check("one catalogue per batch", doubled.length === 0);
+}
+
+console.log("");
+console.log("publish confirmation");
+{
+  // What publish_catalogue returns now, and what the September version did.
+  const full = { term: "TERM-VI: AY 2026-2027", term_start: "2026-11-30", term_end: "2027-02-21",
+    breaks: 3, courses: 28, rows_realigned: 0, term_label: "TERM-VI: AY 2026-2027", rows_fixed: 0 };
+  check("the full reply reads as a sentence",
+    publishedMessage(full) ===
+      "Published TERM-VI: AY 2026-2027. 28 courses, 3 break periods, 2026-11-30 to 2027-02-21. No student rows needed correcting.");
+  const old = { term_id: "x", term_label: "TERM-VI: AY 2026-2027", cohort_year: 2027, rows_fixed: 4 };
+  check("the older reply still names the term and the rows",
+    publishedMessage(old) === "Published TERM-VI: AY 2026-2027. 4 student class rows brought back in line.");
+  check("one break, one row",
+    /1 break period,/.test(publishedMessage({ ...full, breaks: 1 }))
+      && /1 student class row brought/.test(publishedMessage({ ...full, rows_realigned: 1 })));
+  for (const junk of [null, undefined, {}, "text"]) {
+    const msg = publishedMessage(junk);
+    check("nothing to go on still never prints undefined: " + JSON.stringify(junk),
+      msg === "Published." && !/undefined|null/.test(msg));
+  }
 }
 
 console.log("");

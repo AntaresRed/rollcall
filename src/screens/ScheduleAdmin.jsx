@@ -3,7 +3,9 @@ import {
   loadCatalogues, uploadCatalogue, publishCatalogue, deleteCatalogue,
   loadCataloguePayload,
 } from "../lib/api";
-import { activeCatalogue, validateCatalogue, diffCatalogues } from "../lib/catalogue";
+import {
+  activeCatalogue, validateCatalogue, diffCatalogues, publishedMessage,
+} from "../lib/catalogue";
 import CataloguePreview from "./CataloguePreview";
 
 const fmtWhen = (iso) =>
@@ -174,14 +176,7 @@ export default function ScheduleAdmin({ onBack }) {
 
       {result && (
         <div className="banner" style={{ marginTop: 0, marginBottom: 14 }}>
-          <p>
-            <strong>Published {result.term}.</strong>{" "}
-            {result.courses} courses, {result.breaks} break period
-            {result.breaks === 1 ? "" : "s"}, {result.term_start} to {result.term_end}.{" "}
-            {result.rows_realigned === 0
-              ? "No student rows needed correcting."
-              : `${result.rows_realigned} student class row${result.rows_realigned === 1 ? "" : "s"} brought back in line.`}
-          </p>
+          <p>{publishedMessage(result)}</p>
         </div>
       )}
 

@@ -335,3 +335,29 @@ export function diffCatalogues(current, next) {
 
   return { added, removed, changed, meetingsMoved, calendarChanged: calChanged };
 }
+
+/**
+ * The confirmation after a publish, from whatever publish_catalogue returned.
+ *
+ * The two-cohort rewrite of that function returned other field names
+ * (term_label, rows_fixed) from the ones read here, and every publish since
+ * read "Published . courses, break periods, to . undefined" — success
+ * included. The SQL now returns both sets; this also leaves out anything
+ * missing, so a database that hasn't run the fix still says something true.
+ */
+export function publishedMessage(result) {
+  const term = result?.term ?? result?.term_label;
+  const rows = result?.rows_realigned ?? result?.rows_fixed;
+  const has = (v) => v !== undefined && v !== null;
+  const parts = [];
+  if (has(result?.courses)) parts.push(`${result.courses} courses`);
+  if (has(result?.breaks)) parts.push(`${result.breaks} break period${result.breaks === 1 ? "" : "s"}`);
+  if (has(result?.term_start) && has(result?.term_end)) parts.push(`${result.term_start} to ${result.term_end}`);
+  return [
+    term ? `Published ${term}.` : "Published.",
+    parts.length ? `${parts.join(", ")}.` : "",
+    !has(rows) ? ""
+      : rows === 0 ? "No student rows needed correcting."
+      : `${rows} student class row${rows === 1 ? "" : "s"} brought back in line.`,
+  ].filter(Boolean).join(" ");
+}

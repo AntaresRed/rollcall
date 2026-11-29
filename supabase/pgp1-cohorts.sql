@@ -181,6 +181,17 @@ begin
    where label = coalesce(cat.payload ->> 'term', cat.label)
      and cohort_year is not distinct from cohort;
 
+  -- Only this cohort's other terms step down — and BEFORE this one is made
+  -- current. terms_one_current_per_cohort allows one current term per cohort,
+  -- so inserting the new term as current while last term still was failed the
+  -- first real changeover (Term V -> VI, 2026-11-29). Every earlier publish
+  -- had re-published a term that already existed, so the order never showed.
+  update public.terms
+     set is_current = false
+   where is_current
+     and cohort_year is not distinct from cohort
+     and id is distinct from term.id;
+
   if term.id is null then
     insert into public.terms (label, term_start, pre_mid_end, post_mid_start,
                               term_end, is_current, cohort_year)
@@ -204,13 +215,6 @@ begin
      where id = term.id
     returning * into term;
   end if;
-
-  -- Only this cohort's other terms step down.
-  update public.terms
-     set is_current = false
-   where id <> term.id
-     and is_current
-     and cohort_year is not distinct from cohort;
 
   -- ----- its breaks -----
   delete from public.term_breaks where term_id = term.id;
@@ -284,11 +288,21 @@ begin
      set is_published = true, published_at = now()
    where id = p_id;
 
+  -- The first five are what ScheduleAdmin's confirmation reads. This version
+  -- once returned only the last four, and the screen printed
+  -- "Published . courses, break periods, to . undefined ..." on every
+  -- publish, success included.
   return jsonb_build_object(
-    'term_id',     term.id,
-    'term_label',  term.label,
-    'cohort_year', cohort,
-    'rows_fixed',  rows_fixed
+    'term',           term.label,
+    'term_start',     term.term_start,
+    'term_end',       term.term_end,
+    'breaks',         jsonb_array_length(coalesce(cal -> 'breaks', '[]'::jsonb)),
+    'courses',        jsonb_array_length(coalesce(cat.payload -> 'courses', '[]'::jsonb)),
+    'rows_realigned', rows_fixed,
+    'term_id',        term.id,
+    'term_label',     term.label,
+    'cohort_year',    cohort,
+    'rows_fixed',     rows_fixed
   );
 end $$;
 
