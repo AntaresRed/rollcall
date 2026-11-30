@@ -144,6 +144,18 @@
      }
     ]
    }
+  },
+  {
+   "op": "venue",
+   "name": "Economics of the Firm",
+   "note": "permanently moved to N-22 (per user, 2026-11-30); the published grid still says L-2",
+   "since": "2026-11-30",
+   "from": {
+    "venue": "L-2"
+   },
+   "to": {
+    "venue": "N-22"
+   }
   }
  ]
 }
