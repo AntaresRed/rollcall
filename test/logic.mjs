@@ -478,6 +478,20 @@ check("CDPO's E and W sides are covered by number",
   findRoom("E-210")?.building.id === "cdpo" && venueNote("W-101") !== venueNote("E-101"));
 check("floors a series doesn't reach get nothing",
   ["W-301", "E-401", "L-41", "N-41"].every((r) => findRoom(r) === null));
+// The P rooms: an FRTL lab on the ground and first floors and the Dean's
+// office block above them. Each floor's P numbers share that floor's
+// directions — P-301 and P-303 are faculty offices in the Dean's block.
+check("each FRTL lab is on its own floor",
+  findRoom("P-1")?.floor === "Ground" && findRoom("P-2")?.floor === "1st" &&
+  venueNote("P-1") !== venueNote("P-2"));
+check("FinLab is FRTL 2", findRoom("FinLab")?.room === "P-2");
+check("every P-3xx room is in the Dean's office block",
+  venueNote("P-301") !== null && venueNote("P-301") === venueNote("P-3") &&
+  venueNote("P-303") === venueNote("P-3") && findRoom("P-303").floor === "2nd");
+check("P-1xx and P-2xx rooms follow their floor's lab",
+  venueNote("P-101") === venueNote("P-1") && findRoom("P-101").floor === "Ground" &&
+  venueNote("P-205") === venueNote("P-2") && findRoom("P-205").floor === "1st");
+check("P numbers above the second floor get nothing", findRoom("P-401") === null);
 check("rooms sharing a landing share their words",
   venueNote("L-51") !== null && venueNote("L-51") === venueNote("L-52"));
 

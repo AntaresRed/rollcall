@@ -168,6 +168,12 @@
           "description": "NAB ground floor, to the right of the stairs, left if you come from lift."
         },
         {
+          "room": "P-1",
+          "floor": "Ground",
+          "name": "FRTL 1",
+          "description": "NAB ground floor, the FRTL lab (FRTL 1)."
+        },
+        {
           "room": "Amphi 150E",
           "floor": "Ground",
           "name": "",
@@ -496,6 +502,12 @@
           "floor": "2nd",
           "name": "",
           "description": "NAB second floor, on your right when you climb up the stairs, left if you come from lift."
+        },
+        {
+          "room": "P-3",
+          "floor": "2nd",
+          "name": "Dean's Office",
+          "description": "NAB second floor, Dean's office, above FRTL lab."
         },
         {
           "room": "Amphi 100W",
@@ -1673,6 +1685,27 @@
       "digit": 5,
       "floor": "4th",
       "description": "NAB fourth floor, on your right when you climb up the stairs, left if you come from lift."
+    },
+    {
+      "building": "nab",
+      "series": "P",
+      "digit": 1,
+      "floor": "Ground",
+      "description": "NAB ground floor, the FRTL lab (FRTL 1)."
+    },
+    {
+      "building": "nab",
+      "series": "P",
+      "digit": 2,
+      "floor": "1st",
+      "description": "NAB first floor, the FRTL lab (FRTL 2)."
+    },
+    {
+      "building": "nab",
+      "series": "P",
+      "digit": 3,
+      "floor": "2nd",
+      "description": "NAB second floor, Dean's office, above FRTL lab."
     },
     {
       "building": "cdpo",
