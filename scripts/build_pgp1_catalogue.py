@@ -3,9 +3,9 @@
 Build the PGP1 (first year) catalogue.
 
     python3 scripts/build_pgp1_catalogue.py \
-        "../rollcall-resources/PGP1 term 2.xlsx" src/data
+        "../rollcall-resources/MBA Class Schedule_Term-III _Pre-Mid Term and Post-Mid Term_2026-2027_63rd Batch.xlsx" src/data
 
-Given a folder, it writes catalogue-pgp1-2028-term-ii.json there (see
+Given a folder, it writes catalogue-pgp1-2028-term-iii.json there (see
 build_catalogue.catalogue_filename).
 
 A sibling of build_catalogue.py rather than a branch inside it. The two
@@ -66,18 +66,44 @@ CREDIT_RULES = {
     1.5: {"total_classes": 10, "min_pct": 80},
 }
 
-PHASE_SHEETS = {"Pre Mid Term-II": "pre_mid", "Post Mid Term-II": "post_mid"}
-INSTRUCTOR_SHEET = "Instructors"
-CALENDAR_SHEET = "Calendar"
+# Sheets are found by what their names say, not by exact name: Term II called
+# them "Pre Mid Term-II" / "Instructors", Term III "Term-III Pre-Mid Term " /
+# "Instructor".
+def sheet_role(name):
+    k = re.sub(r"[^a-z]", "", name.lower())
+    if "midterm" in k and k.find("pre") != -1 and "post" not in k:
+        return "pre_mid"
+    if "midterm" in k and "post" in k:
+        return "post_mid"
+    if k.startswith("instructor"):
+        return "instructors"
+    if k.startswith("calendar"):
+        return "calendar"
+    return None
+
+
+# "TERM-III : Post-Mid Term (2026-27)" in a phase sheet's heading. The label is
+# what publish_catalogue matches a term on: Term II's was hardcoded here, and
+# building Term III with it would have re-dated Term II instead of adding III.
+TERM_HEADING = re.compile(r"\bTERM[-\s]*([IVX]+)\b", re.I)
+
+# Room spellings in the grid that aren't the room's name, by term. Each must
+# still occur in that term's grid, or the build stops.
+ROOM_SPELLING = {
+    "III": {"Apmphi E 150": "Amphi E 150"},   # IDT: Entrepreneurship (E), Friday
+}
 
 DAYS = {"MONDAY": 1, "TUESDAY": 2, "WEDNESDAY": 3, "THURSDAY": 4,
         "FRIDAY": 5, "SATURDAY": 6, "SUNDAY": 7}
 
 SECTIONS = "ABCDEF"
 
-# A grid cell: "Organizational Behaviour-II (A) \n(VJ) L-21"
-CELL_SECTION = re.compile(r"\(([A-F])\)")
-ROOM = re.compile(r"\b([LNM]-\d+|Amphi\s*\([^)]*\))")
+# A grid cell: "Organizational Behaviour-II (A) \n(VJ) L-21". Term III adds
+# "Management Game : Section-A (Kroy) L-21" and joint sittings,
+# "IDT: Entrepreneurship (D & E) Amphi E 150", which are a meeting for each.
+CELL_SECTION = re.compile(
+    r"\(\s*([A-F](?:\s*(?:&|,|and)\s*[A-F])*)\s*\)|\bSection[-\s]*([A-F])\b")
+ROOM = re.compile(r"\b([LNM]-\d+|Amphi\s*\([^)]*\)|Amphi\s+(?:[EW]\s+)?\d+)")
 
 # The instructor column, which is free text and has used every one of these:
 #   "(Secs-A,C)"  "(Sec-B)"  "(A, B and C)"  "Secs AB"  "Secs.CDEF"
@@ -90,17 +116,32 @@ SESSION_RANGED = re.compile(r"Session|\b\d+\s*-\s*\d+\b")
 # label; `printed` is what the sheet still says, checked on every run, so a
 # reissued workbook that already carries the change stops the build instead of
 # being "corrected" a second time.
+#
+# By term (the roman numeral), since each term's sheet has its own.
 CALENDAR_FIXES = {
-    # Summer placement ran 10-16 Oct, not 08-16. The Thursday and Friday grid
-    # classes on 08 and 09 Oct were held, and without them most courses come up
-    # one meeting short of total_classes.
-    "Summer placement": {
-        "printed": ("2026-10-08", "2026-10-16"),
-        "to": ("2026-10-10", "2026-10-16"),
-        "note": "October 10 - October 16, 2026 (No Class) — shortened from "
-                "the printed October 08 - October 16",
+    "II": {
+        # Summer placement ran 10-16 Oct, not 08-16. The Thursday and Friday
+        # grid classes on 08 and 09 Oct were held, and without them most
+        # courses come up one meeting short of total_classes.
+        "Summer placement": {
+            "printed": ("2026-10-08", "2026-10-16"),
+            "to": ("2026-10-10", "2026-10-16"),
+            "note": "October 10 - October 16, 2026 (No Class) — shortened from "
+                    "the printed October 08 - October 16",
+        },
     },
 }
+
+# Which calendar rows are breaks. Mid- and end-term exams every term has; the
+# rest come and go (Term III has no summer placement or Puja, but has final
+# placements).
+BREAK_ROWS = [
+    (("summer", "placement"), "Summer placement", False),
+    (("puja",), "Puja vacation", False),
+    (("final", "placement"), "Final placements", False),
+    (("mid term exam",), "Mid-term exams", True),
+    (("end term exam",), "End-term exams", True),
+]
 
 MONTHS = {m.lower(): i for i, m in enumerate(
     ["January", "February", "March", "April", "May", "June", "July",
@@ -121,6 +162,14 @@ def die(msg):
 
 # ---------------------------------------------------------------- the grid
 
+def slot_of(v):
+    """'08:30' (Term II), '08:30:00' or a time cell (Term III) -> '08:30'."""
+    if hasattr(v, "hour") and hasattr(v, "minute"):
+        return f"{v.hour:02d}:{v.minute:02d}"
+    m = re.fullmatch(r"(\d{2}:\d{2})(?::00)?", v.strip()) if isinstance(v, str) else None
+    return m.group(1) if m else None
+
+
 def find_header(ws):
     """Locate the header row and which column each time slot sits in.
 
@@ -134,15 +183,16 @@ def find_header(ws):
             for i, v in enumerate(row, start=1):
                 if isinstance(v, str) and "timeslot" in v.lower():
                     day_col = i
-                elif isinstance(v, str) and re.fullmatch(r"\d{2}:\d{2}", v.strip()):
-                    slots[i] = v.strip()
+                elif slot_of(v):
+                    slots[i] = slot_of(v)
             if day_col and slots:
                 return r, day_col, slots
     die("could not find the 'Dayslot / Timeslot' header row")
 
 
-def read_grid(ws, phase):
+def read_grid(ws, phase, spelling=None, used=None):
     """Every tagged cell on one phase sheet, as flat meetings."""
+    spelling = spelling or {}
     header, day_col, slots = find_header(ws)
 
     unknown = [s for s in slots.values() if s not in SLOT_END]
@@ -159,22 +209,32 @@ def read_grid(ws, phase):
             if not isinstance(raw, str) or not raw.strip():
                 continue
             text = norm(raw)
+            for wrong, right in spelling.items():
+                if wrong in text:
+                    text = text.replace(wrong, right)
+                    if used is not None:
+                        used.add(wrong)
             m = CELL_SECTION.search(text)
             if not m:
                 continue          # a note, a title, an abbreviation table
             if day is None:
                 die(f"{ws.title} row {r}: a class before any weekday heading")
             room = ROOM.search(text[m.end():])
-            out.append({
-                "name": norm(text[:m.start()]),
-                "section": m.group(1),
-                "day": day,
-                "start": start,
-                "end": SLOT_END[start],
-                "room": norm(room.group(1)) if room else None,
-                "phase": phase,
-                "_where": f"{ws.title} r{r}",
-            })
+            # "Management Game : / Section-A" — the colon and the line break
+            # are layout, not part of the name.
+            name = norm(text[:m.start()]).rstrip(" :/")
+            letters = re.findall(r"[A-F]", m.group(1) or m.group(2))
+            for letter in letters:
+                out.append({
+                    "name": name,
+                    "section": letter,
+                    "day": day,
+                    "start": start,
+                    "end": SLOT_END[start],
+                    "room": norm(room.group(1)) if room else None,
+                    "phase": phase,
+                    "_where": f"{ws.title} r{r}",
+                })
     if not out:
         die(f"{ws.title}: no tagged cells found — has the layout changed?")
     return out
@@ -213,15 +273,25 @@ def read_instructors(ws):
     if header is None:
         die(f"{ws.title}: no 'Course Code' header")
 
-    courses = {}
+    # Term III lists Management Games' six instructors one per row, the code
+    # only on the first: a row with no code but an instructor belongs to the
+    # course above it.
+    rows = []
     for r in range(header + 1, ws.max_row + 1):
         code = norm(ws.cell(row=r, column=2).value)
-        if not code:
-            continue
-        name = norm(re.sub(r"\((?:pre|post)[\s-]*mid term\)", "",
-                           norm(ws.cell(row=r, column=3).value), flags=re.I))
+        more = str(ws.cell(row=r, column=5).value or "")
+        if code:
+            rows.append([r, code, more])
+        elif rows and norm(more) and not norm(ws.cell(row=r, column=3).value):
+            rows[-1][2] += "\n" + more
+
+    courses = {}
+    for r, code, raw in rows:
+        # "(Pre-Mid Term)", "(Post-Mid-Term)", and Term III's
+        # "Entrepreneurship / (Post-Mid Term)", whose slash is a line break.
+        name = norm(re.sub(r"\((?:pre|post)[\s-]*mid[\s-]*term\)", "",
+                           norm(ws.cell(row=r, column=3).value), flags=re.I)).rstrip(" /")
         credits = ws.cell(row=r, column=4).value
-        raw = str(ws.cell(row=r, column=5).value or "")
 
         # Entries are separated by newlines inside the cell, occasionally " / ".
         ranged = bool(SESSION_RANGED.search(raw))
@@ -235,12 +305,16 @@ def read_instructors(ws):
                 if not who:
                     continue
                 person = norm(who.group(1))
+                # "Saptarshi Purkayastha-CC (Sec. F)": the role glued on.
+                glued = re.search(r"\s*-\s*CC$", person, re.I)
+                person = norm(person[:glued.start()]) if glued else person
                 if person.lower() in seen:
                     continue      # OM-103 names its coordinator twice
                 seen.add(person.lower())
                 teachers.append({
                     "name": person,
-                    "role": "CC" if re.search(r"\(\s*CC\s*\)", chunk, re.I) else None,
+                    # "(CC)" and "(CC, Secs-CEF)" alike.
+                    "role": "CC" if glued or re.search(r"\(\s*CC\s*[),]", chunk, re.I) else None,
                     # A course mapped by session range has no section split to
                     # record; every one of its names applies to every section.
                     "sections": [] if ranged else sections_in(chunk),
@@ -254,8 +328,15 @@ def read_instructors(ws):
             die(f"{code}: {credits} credits has no attendance rule "
                 f"(known: {sorted(CREDIT_RULES)})")
 
+        # "TBD": nobody is named yet, which is a fact to show, not a misread.
+        tbd = not teachers and norm(raw).upper().rstrip(".") == "TBD"
+        if not teachers and not tbd:
+            die(f"{code}: no instructor read from {norm(raw)!r}")
+        # Named, but none split by section ("Prof. Saikat Maitra (CC) / Prof.
+        # Manish Thakur"): every one of them teaches every section.
+        shared = all(not t["sections"] for t in teachers)
         courses[code] = {"code": code, "name": name, "credits": credits,
-                         "teachers": teachers, "ranged": ranged}
+                         "teachers": teachers, "ranged": ranged or shared or tbd}
     if not courses:
         die(f"{ws.title}: no courses read")
     return courses
@@ -287,59 +368,72 @@ def match_code(grid_name, courses, report):
 # ---------------------------------------------------------------- calendar
 
 def parse_range(text):
-    """'September 07 to October 09, 2026' -> (date, date). Also '-' ranges."""
+    """'September 07 to October 09, 2026' -> (date, date). Also '-' ranges.
+
+    Each date takes the first year written after it: Term III's
+    "December 14, 2026 January 15, 2027" crosses a year, and one year for the
+    whole string would put its end before its start."""
     t = norm(text)
-    year = re.search(r"(20\d{2})", t)
-    if not year:
+    years = [(m.start(), int(m.group(1))) for m in re.finditer(r"(20\d{2})", t)]
+    if not years:
         die(f"no year in calendar entry {t!r}")
-    y = int(year.group(1))
-    parts = re.findall(r"([A-Za-z]+)\s+(\d{1,2})", t)
-    good = [(m, d) for m, d in parts if m.lower() in MONTHS]
+    good = [(m, int(m.group(2))) for m in re.finditer(r"([A-Za-z]+)\s+(\d{1,2})\b", t)
+            if m.group(1).lower() in MONTHS]
     if len(good) < 2:
         die(f"could not read a date range from {t!r}")
-    (m1, d1), (m2, d2) = good[0], good[1]
-    return (date(y, MONTHS[m1.lower()], int(d1)),
-            date(y, MONTHS[m2.lower()], int(d2)))
+
+    def day(found, d):
+        y = next((y for at, y in years if at > found.start()), years[-1][1])
+        return date(y, MONTHS[found.group(1).lower()], d)
+    return day(*good[0]), day(*good[1])
 
 
-def read_calendar(ws):
-    rows = {}
+def read_calendar(ws, term):
+    """Term II wrote each row as a label and one text cell of dates; Term III
+    as a table — term, label, start, end, remarks. Either way the label is the
+    first cell that names a period, and the dates follow it."""
+    rows = []
     for r in ws.iter_rows(values_only=True):
         cells = [norm(c) for c in r if c is not None and norm(c)]
-        if len(cells) >= 2:
-            rows[cells[0].lower()] = cells[1]
+        at = next((i for i, c in enumerate(cells)
+                   if re.search(r"mid term|placement|puja|exam|duration|vacation",
+                                c.lower().replace("-", " "))), None)
+        if at is not None and at + 1 < len(cells):
+            rows.append((cells[at].lower().replace("-", " "), " ".join(cells[at + 1:])))
 
-    def find(*needles):
-        for label, value in rows.items():
+    def find(*needles, required=True):
+        for label, value in rows:
             if all(n in label for n in needles):
                 return value
-        die(f"calendar has no row matching {needles}")
+        if required:
+            die(f"calendar has no row matching {needles}")
+        return None
 
     pre = parse_range(find("pre mid"))
     post = parse_range(find("post mid"))
 
+    fixes = CALENDAR_FIXES.get(term, {})
     breaks = []
-    for needles, label in [(("summer", "placement"), "Summer placement"),
-                           (("puja",), "Puja vacation"),
-                           (("mid term exam",), "Mid-term exams"),
-                           (("end term exam",), "End-term exams")]:
-        raw = find(*needles)
+    for needles, label, required in BREAK_ROWS:
+        raw = find(*needles, required=required)
+        if raw is None:
+            continue
         a, b = parse_range(raw)
         brk = {"label": label, "from": a.isoformat(),
                "to": b.isoformat(), "note": raw}
-        fix = CALENDAR_FIXES.get(label)
+        fix = fixes.get(label)
         if fix:
             if (brk["from"], brk["to"]) != fix["printed"]:
-                die(f"CALENDAR_FIXES[{label!r}] expects the sheet to print "
+                die(f"CALENDAR_FIXES[{term!r}][{label!r}] expects the sheet to print "
                     f"{fix['printed'][0]}..{fix['printed'][1]}, but it says "
                     f"{brk['from']}..{brk['to']} ({raw!r}). Recheck the fix "
                     "against the new sheet.")
             brk.update({"from": fix["to"][0], "to": fix["to"][1],
                         "note": fix["note"]})
         breaks.append(brk)
-    unknown = set(CALENDAR_FIXES) - {b["label"] for b in breaks}
+    unknown = set(fixes) - {b["label"] for b in breaks}
     if unknown:
-        die(f"CALENDAR_FIXES names breaks the calendar has no row for: "
+        die(f"CALENDAR_FIXES[{term!r}] names breaks the calendar has no row for: "
             f"{', '.join(sorted(unknown))}")
     breaks.sort(key=lambda b: b["from"])
 
@@ -356,7 +450,18 @@ def read_calendar(ws):
 
 # ---------------------------------------------------------------- assembly
 
-def attach_emails(courses, directory_path):
+# The schedule's name for someone -> the directory's, where the two are too
+# far apart to match safely, by term. Each must still be named that term and
+# still name a directory entry, or the build stops.
+DIRECTORY_NAMES = {
+    "III": {
+        "Sudhakar Reddy": "Sudhakara Syamala Reddy",            # FI-103
+        "Ramya T Venkateswaran": "Ramya Tarakad Venkateswaran",  # SM-110
+    },
+}
+
+
+def attach_emails(courses, directory_path, term=None):
     """Institute addresses, matched by name against the faculty directory."""
     try:
         with open(directory_path, encoding="utf-8") as fh:
@@ -369,10 +474,18 @@ def attach_emails(courses, directory_path):
         if email:
             by_name[key(p["name"])] = email
 
+    names = DIRECTORY_NAMES.get(term, {})
+    named = {t["name"] for c in courses for t in c["instructors"]}
+    for wrong, right in names.items():
+        if key(right) not in by_name:
+            die(f"DIRECTORY_NAMES[{term!r}]: {right!r} is not in the directory")
+        if wrong not in named:
+            die(f"DIRECTORY_NAMES[{term!r}]: nobody is called {wrong!r} now — drop it")
+
     hit, missed = 0, []
     for c in courses:
         for t in c["instructors"]:
-            email = by_name.get(key(t["name"]))
+            email = by_name.get(key(names.get(t["name"], t["name"])))
             if email is None:
                 best, score = None, 0.0
                 for k, v in by_name.items():
@@ -391,17 +504,42 @@ def attach_emails(courses, directory_path):
 def build(path, directory_path, cohort_year):
     wb = openpyxl.load_workbook(path, data_only=True)
 
-    missing = [s for s in list(PHASE_SHEETS) + [INSTRUCTOR_SHEET, CALENDAR_SHEET]
-               if s not in wb.sheetnames]
+    sheets = {}
+    for name in wb.sheetnames:
+        role = sheet_role(name)
+        if role in sheets:
+            die(f"two sheets look like the {role} sheet: {sheets[role]!r}, {name!r}")
+        if role:
+            sheets[role] = name
+    missing = {"pre_mid", "post_mid", "instructors", "calendar"} - set(sheets)
     if missing:
-        die(f"workbook is missing sheet(s): {', '.join(missing)}")
+        die(f"workbook has no {', '.join(sorted(missing))} sheet "
+            f"(sheets: {', '.join(wb.sheetnames)})")
 
+    # Which term, from the phase sheets' own headings; both must agree.
+    terms = set()
+    for role in ("pre_mid", "post_mid"):
+        ws = wb[sheets[role]]
+        found = next((m.group(1).upper() for row in ws.iter_rows(max_row=6, values_only=True)
+                      for c in row if isinstance(c, str)
+                      for m in [TERM_HEADING.search(c)] if m), None)
+        if not found:
+            die(f"{ws.title}: no 'TERM-<n>' in its heading")
+        terms.add(found)
+    if len(terms) != 1:
+        die(f"the phase sheets name different terms: {sorted(terms)}")
+    term = terms.pop()
+
+    spelling, used = ROOM_SPELLING.get(term, {}), set()
     meetings = []
-    for sheet, phase in PHASE_SHEETS.items():
-        meetings += read_grid(wb[sheet], phase)
+    for role in ("pre_mid", "post_mid"):
+        meetings += read_grid(wb[sheets[role]], role, spelling, used)
+    if set(spelling) - used:
+        die(f"ROOM_SPELLING[{term!r}] no longer occurs in the grid: "
+            f"{sorted(set(spelling) - used)} — drop it")
 
-    catalogue_courses = read_instructors(wb[INSTRUCTOR_SHEET])
-    calendar = read_calendar(wb[CALENDAR_SHEET])
+    catalogue_courses = read_instructors(wb[sheets["instructors"]])
+    calendar = read_calendar(wb[sheets["calendar"]], term)
 
     fuzzy = []
     by_code = {}
@@ -507,13 +645,16 @@ def build(path, directory_path, cohort_year):
                 "the grid before publishing this.")
 
     unused = sorted(set(catalogue_courses) - set(by_code))
+    start = date.fromisoformat(calendar["term_start"])
+    ay = start.year if start.month >= 6 else start.year - 1
 
     print(f"weekly per section: {weekly['pre_mid']['A']} pre-mid, "
           f"{weekly['post_mid']['A']} post-mid — identical across {SECTIONS}")
 
     return {
-        "term": f"TERM-II: AY {calendar['term_start'][:4]}-"
-                f"{int(calendar['term_start'][:4]) + 1}",
+        # The academic year starts in June: a term that begins in January
+        # belongs to the year that began the previous June.
+        "term": f"TERM-{term}: AY {ay}-{ay + 1}",
         "cohort_year": cohort_year,
         "kind": "sections",
         "slots": sorted({m["start"] for m in meetings}),
@@ -538,7 +679,8 @@ if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from build_catalogue import resolve_dest
     dest = resolve_dest(dest, catalogue["term"], cohort)
-    hit, missed = attach_emails(catalogue["courses"], directory)
+    hit, missed = attach_emails(catalogue["courses"], directory,
+                                 TERM_HEADING.search(catalogue["term"]).group(1).upper())
 
     with open(dest, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(catalogue, fh, indent=2, ensure_ascii=False)

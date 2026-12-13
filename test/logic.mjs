@@ -58,7 +58,7 @@ import catalogue from "../src/data/catalogue-pgp2-2027-term-vi.json";
 import porJson from "../src/data/por.json";
 import tuckJson from "../src/data/tuck.json";
 import { MEDICAL, PLACES, HOSTELS as CAMPUS_HOSTELS, hostelTab, dayName } from "../src/lib/campus.js";
-import cataloguePgp1 from "../src/data/catalogue-pgp1-2028-term-ii.json";
+import cataloguePgp1 from "../src/data/catalogue-pgp1-2028-term-iii.json";
 
 let fail = 0;
 const check = (name, cond) => {
@@ -837,6 +837,10 @@ console.log("schedule upload validation");
   const real = validateCatalogue(catalogue);
   if (!real.ok) console.log("       " + real.errors.join("; "));
   check("the live catalogue passes its own validator", real.ok);
+  // And the first years' file, which is uploaded through the same screen.
+  const pgp1 = validateCatalogue(cataloguePgp1);
+  if (!pgp1.ok) console.log("       " + pgp1.errors.join("; "));
+  check("the PGP1 catalogue passes it too", pgp1.ok);
   check("and is summarised correctly",
     real.summary.courses === catalogue.courses.length && real.summary.meetings > 0);
 

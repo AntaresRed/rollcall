@@ -48,6 +48,8 @@ ALIASES = {
     # The class schedule's names for the two amphis in use.
     "Amphi (East-150)": "Amphi 150E",
     "Amphi (West-100)": "Amphi 100W",
+    # PGP1 Term III's grid writes it this way round.
+    "Amphi E 150": "Amphi 150E",
     # CR-1's door is also numbered 225; the layout board puts CR1 where 225
     # would be.
     "225": "CR-1",

@@ -1,0 +1,1366 @@
+{
+  "term": "TERM-III: AY 2026-2027",
+  "cohort_year": 2028,
+  "kind": "sections",
+  "slots": [
+    "10:15",
+    "12:00",
+    "14:30",
+    "16:15",
+    "18:00"
+  ],
+  "calendar": {
+    "term_start": "2026-12-14",
+    "pre_mid_end": "2027-01-15",
+    "post_mid_start": "2027-01-25",
+    "term_end": "2027-03-05",
+    "breaks": [
+      {
+        "label": "Mid-term exams",
+        "from": "2027-01-18",
+        "to": "2027-01-22",
+        "note": "January 18, 2027 January 22, 2027 NO CLASS"
+      },
+      {
+        "label": "Final placements",
+        "from": "2027-02-05",
+        "to": "2027-02-12",
+        "note": "February 05, 2027 February 12, 2027 Classes scheduled on 5th, 6th & 7th February, 2027 will be rescheduled."
+      },
+      {
+        "label": "End-term exams",
+        "from": "2027-03-08",
+        "to": "2027-03-12",
+        "note": "March 08, 2027 March 12, 2027 NO CLASS"
+      }
+    ]
+  },
+  "courses": [
+    {
+      "code": "BC-106",
+      "name": "Business Ethics",
+      "phase": "pre_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-21"
+          },
+          {
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "L-21"
+          }
+        ],
+        "C": [
+          {
+            "day": 1,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-31"
+          },
+          {
+            "day": 3,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-31"
+          }
+        ],
+        "E": [
+          {
+            "day": 1,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "N-31"
+          },
+          {
+            "day": 4,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "N-31"
+          }
+        ],
+        "B": [
+          {
+            "day": 3,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-22"
+          },
+          {
+            "day": 4,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-22"
+          }
+        ],
+        "D": [
+          {
+            "day": 3,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-32"
+          },
+          {
+            "day": 4,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-32"
+          }
+        ],
+        "F": [
+          {
+            "day": 3,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "N-32"
+          },
+          {
+            "day": 4,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "N-32"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Arunima Chakraborty",
+          "role": null,
+          "sections": [
+            "A",
+            "B",
+            "D"
+          ],
+          "email": "arunima.chakraborty@iimcal.ac.in"
+        },
+        {
+          "name": "Nisigandha Bhuyan",
+          "role": "CC",
+          "sections": [
+            "C",
+            "E",
+            "F"
+          ],
+          "email": "nisigandha@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "EC-103",
+      "name": "India and the World Economy",
+      "phase": "post_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "",
+      "schedule_type": "weekly",
+      "sections": {
+        "E": [
+          {
+            "day": 1,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "N-31"
+          },
+          {
+            "day": 3,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "N-31"
+          }
+        ],
+        "F": [
+          {
+            "day": 1,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "N-32"
+          },
+          {
+            "day": 3,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "N-32"
+          }
+        ],
+        "A": [
+          {
+            "day": 2,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-21"
+          },
+          {
+            "day": 4,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-21"
+          }
+        ],
+        "B": [
+          {
+            "day": 2,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-22"
+          },
+          {
+            "day": 4,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-22"
+          }
+        ],
+        "C": [
+          {
+            "day": 2,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-31"
+          },
+          {
+            "day": 4,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-31"
+          }
+        ],
+        "D": [
+          {
+            "day": 2,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-32"
+          },
+          {
+            "day": 4,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-32"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Somdeep Chatterjee",
+          "role": null,
+          "sections": [
+            "A",
+            "B"
+          ],
+          "email": "somdeep@iimcal.ac.in"
+        },
+        {
+          "name": "Samarth Gupta",
+          "role": null,
+          "sections": [
+            "C",
+            "D"
+          ],
+          "email": "samarthgupta@iimcal.ac.in"
+        },
+        {
+          "name": "Tanika Chakraborty",
+          "role": "CC",
+          "sections": [
+            "E",
+            "F"
+          ],
+          "email": "tanika@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "FI-103",
+      "name": "Corporate Finance",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-21"
+          },
+          {
+            "day": 3,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-21"
+          }
+        ],
+        "B": [
+          {
+            "day": 1,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-22"
+          },
+          {
+            "day": 5,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-22"
+          }
+        ],
+        "C": [
+          {
+            "day": 1,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-31"
+          },
+          {
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-31"
+          }
+        ],
+        "D": [
+          {
+            "day": 1,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-32"
+          },
+          {
+            "day": 3,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-32"
+          }
+        ],
+        "E": [
+          {
+            "day": 2,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "N-31",
+            "phase": "post_mid"
+          },
+          {
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "N-31",
+            "phase": "pre_mid"
+          },
+          {
+            "day": 4,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "N-31"
+          }
+        ],
+        "F": [
+          {
+            "day": 2,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "N-32",
+            "phase": "pre_mid"
+          },
+          {
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "N-32",
+            "phase": "post_mid"
+          },
+          {
+            "day": 4,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "N-32"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Sudarshan Kumar",
+          "role": null,
+          "sections": [
+            "A"
+          ],
+          "email": "sudarshank@iimcal.ac.in"
+        },
+        {
+          "name": "Sudhakar Reddy",
+          "role": "CC",
+          "sections": [
+            "B",
+            "C"
+          ],
+          "email": "sudhakar@iimcal.ac.in"
+        },
+        {
+          "name": "Arnab Bhattacharya",
+          "role": null,
+          "sections": [
+            "E",
+            "F"
+          ],
+          "email": "arnab@iimcal.ac.in"
+        },
+        {
+          "name": "Avijit Bansal",
+          "role": null,
+          "sections": [
+            "D"
+          ],
+          "email": "avijit@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "HR-102",
+      "name": "Multiple and Contemporary perspective on Human Resource Management",
+      "phase": "pre_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "",
+      "schedule_type": "weekly",
+      "sections": {
+        "B": [
+          {
+            "day": 2,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-22"
+          },
+          {
+            "day": 4,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-22"
+          }
+        ],
+        "C": [
+          {
+            "day": 2,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-31"
+          },
+          {
+            "day": 4,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-31"
+          }
+        ],
+        "E": [
+          {
+            "day": 2,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "N-31"
+          },
+          {
+            "day": 5,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "N-31"
+          }
+        ],
+        "F": [
+          {
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "N-32"
+          },
+          {
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "N-32"
+          }
+        ],
+        "A": [
+          {
+            "day": 4,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-21"
+          },
+          {
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-21"
+          }
+        ],
+        "D": [
+          {
+            "day": 4,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-32"
+          },
+          {
+            "day": 5,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-32"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Saikat Chakraborty",
+          "role": null,
+          "sections": [
+            "A",
+            "D"
+          ],
+          "email": "scy@iimcal.ac.in"
+        },
+        {
+          "name": "Amit Dhiman",
+          "role": "CC",
+          "sections": [
+            "B",
+            "C"
+          ],
+          "email": "amitdhiman@iimcal.ac.in"
+        },
+        {
+          "name": "Rajashik Roy Choudhury",
+          "role": null,
+          "sections": [
+            "E",
+            "F"
+          ],
+          "email": "rajashik@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "ID-102",
+      "name": "IDT: Entrepreneurship",
+      "phase": "post_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 5,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "Amphi 250"
+          },
+          {
+            "day": 6,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "Amphi 250"
+          },
+          {
+            "day": 7,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "Amphi 250"
+          }
+        ],
+        "B": [
+          {
+            "day": 5,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-3"
+          },
+          {
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-3"
+          },
+          {
+            "day": 7,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-3"
+          }
+        ],
+        "C": [
+          {
+            "day": 5,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "Amphi 250"
+          },
+          {
+            "day": 6,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "Amphi 250"
+          },
+          {
+            "day": 7,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "Amphi 250"
+          }
+        ],
+        "D": [
+          {
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "Amphi E 150"
+          },
+          {
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "Amphi E 150"
+          },
+          {
+            "day": 7,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "Amphi E 150"
+          }
+        ],
+        "E": [
+          {
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "Amphi E 150"
+          },
+          {
+            "day": 6,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "Amphi E 150"
+          },
+          {
+            "day": 7,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "Amphi E 150"
+          }
+        ],
+        "F": [
+          {
+            "day": 5,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-3"
+          },
+          {
+            "day": 6,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-3"
+          },
+          {
+            "day": 7,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-3"
+          }
+        ]
+      },
+      "instructors": []
+    },
+    {
+      "code": "OM-107",
+      "name": "Operations Management",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-21"
+          },
+          {
+            "day": 2,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-21"
+          }
+        ],
+        "B": [
+          {
+            "day": 1,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-22"
+          },
+          {
+            "day": 3,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-22"
+          }
+        ],
+        "C": [
+          {
+            "day": 1,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-31"
+          },
+          {
+            "day": 3,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-31"
+          }
+        ],
+        "D": [
+          {
+            "day": 1,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-32"
+          },
+          {
+            "day": 2,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-32",
+            "phase": "post_mid"
+          },
+          {
+            "day": 2,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-32",
+            "phase": "pre_mid"
+          }
+        ],
+        "E": [
+          {
+            "day": 1,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "N-31",
+            "phase": "post_mid"
+          },
+          {
+            "day": 1,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "N-31",
+            "phase": "pre_mid"
+          },
+          {
+            "day": 3,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "N-31",
+            "phase": "post_mid"
+          },
+          {
+            "day": 3,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "N-31",
+            "phase": "pre_mid"
+          }
+        ],
+        "F": [
+          {
+            "day": 1,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "N-32"
+          },
+          {
+            "day": 3,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "N-32",
+            "phase": "pre_mid"
+          },
+          {
+            "day": 3,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "N-32",
+            "phase": "post_mid"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Ayesha Arora",
+          "role": "CC",
+          "sections": [
+            "E",
+            "F"
+          ],
+          "email": "ayeshaarora@iimcal.ac.in"
+        },
+        {
+          "name": "Balram Avittathur",
+          "role": null,
+          "sections": [
+            "A",
+            "D"
+          ],
+          "email": "balram@iimcal.ac.in"
+        },
+        {
+          "name": "Partha Priya Datta",
+          "role": null,
+          "sections": [
+            "B",
+            "C"
+          ],
+          "email": "ppdatta@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "OM-111",
+      "name": "Management Game",
+      "phase": "post_mid",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "L-21"
+          },
+          {
+            "day": 2,
+            "start": "18:00",
+            "end": "19:30",
+            "room": "L-21"
+          }
+        ],
+        "D": [
+          {
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "L-32"
+          },
+          {
+            "day": 2,
+            "start": "18:00",
+            "end": "19:30",
+            "room": "L-32"
+          }
+        ],
+        "E": [
+          {
+            "day": 2,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "N-31"
+          },
+          {
+            "day": 2,
+            "start": "18:00",
+            "end": "19:30",
+            "room": "N-31"
+          }
+        ],
+        "B": [
+          {
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "L-22"
+          },
+          {
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30",
+            "room": "L-22"
+          }
+        ],
+        "C": [
+          {
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "L-31"
+          },
+          {
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30",
+            "room": "L-31"
+          }
+        ],
+        "F": [
+          {
+            "day": 4,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "N-32"
+          },
+          {
+            "day": 4,
+            "start": "18:00",
+            "end": "19:30",
+            "room": "N-32"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Kaushik Roy",
+          "role": null,
+          "sections": [
+            "A"
+          ],
+          "email": "kaushik@iimcal.ac.in"
+        },
+        {
+          "name": "Dharma Raju Bathini",
+          "role": null,
+          "sections": [
+            "B"
+          ],
+          "email": "dharmab@iimcal.ac.in"
+        },
+        {
+          "name": "Arijit Sen",
+          "role": null,
+          "sections": [
+            "C"
+          ],
+          "email": "arijitsen@iimcal.ac.in"
+        },
+        {
+          "name": "Anupama Kondayya",
+          "role": null,
+          "sections": [
+            "D"
+          ],
+          "email": "akondayya@iimcal.ac.in"
+        },
+        {
+          "name": "Sudarshan Kumar",
+          "role": null,
+          "sections": [
+            "E"
+          ],
+          "email": "sudarshank@iimcal.ac.in"
+        },
+        {
+          "name": "Saptarshi Purkayastha",
+          "role": "CC",
+          "sections": [
+            "F"
+          ],
+          "email": "saptarshi@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "PP-107",
+      "name": "Legal Aspects of Business",
+      "phase": "pre_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "",
+      "schedule_type": "weekly",
+      "sections": {
+        "C": [
+          {
+            "day": 1,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "L-31"
+          },
+          {
+            "day": 3,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-31"
+          }
+        ],
+        "E": [
+          {
+            "day": 1,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "N-31"
+          },
+          {
+            "day": 2,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "N-31"
+          }
+        ],
+        "A": [
+          {
+            "day": 2,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-21"
+          },
+          {
+            "day": 3,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-21"
+          }
+        ],
+        "B": [
+          {
+            "day": 2,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-22"
+          },
+          {
+            "day": 4,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-22"
+          }
+        ],
+        "F": [
+          {
+            "day": 2,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "N-32"
+          },
+          {
+            "day": 5,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "N-32"
+          }
+        ],
+        "D": [
+          {
+            "day": 4,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-32"
+          },
+          {
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-32"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "R Rajesh Babu",
+          "role": "CC",
+          "sections": [
+            "A",
+            "C",
+            "E"
+          ],
+          "email": "rajeshbabu@iimcal.ac.in"
+        },
+        {
+          "name": "V. K. Unni",
+          "role": null,
+          "sections": [
+            "B",
+            "D",
+            "F"
+          ],
+          "email": "unniv@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "PP-108",
+      "name": "Morphologies of the Social: Business in Contemporary India",
+      "phase": "post_mid",
+      "credits": 1.5,
+      "total_classes": 10,
+      "min_pct": 80,
+      "venue": "",
+      "schedule_type": "weekly",
+      "sections": {
+        "A": [
+          {
+            "day": 1,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-21"
+          },
+          {
+            "day": 3,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-21"
+          }
+        ],
+        "B": [
+          {
+            "day": 1,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "L-22"
+          },
+          {
+            "day": 2,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-22"
+          }
+        ],
+        "C": [
+          {
+            "day": 1,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-31"
+          },
+          {
+            "day": 4,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-31"
+          }
+        ],
+        "D": [
+          {
+            "day": 2,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "L-32"
+          },
+          {
+            "day": 3,
+            "start": "16:15",
+            "end": "17:45",
+            "room": "L-32"
+          }
+        ],
+        "E": [
+          {
+            "day": 2,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "N-31"
+          },
+          {
+            "day": 4,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "N-31"
+          }
+        ],
+        "F": [
+          {
+            "day": 3,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "N-32"
+          },
+          {
+            "day": 4,
+            "start": "14:30",
+            "end": "16:00",
+            "room": "N-32"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Saikat Maitra",
+          "role": "CC",
+          "sections": [],
+          "email": "saikatm@iimcal.ac.in"
+        },
+        {
+          "name": "Manish Thakur",
+          "role": null,
+          "sections": [],
+          "email": "mt@iimcal.ac.in"
+        }
+      ]
+    },
+    {
+      "code": "SM-110",
+      "name": "Strategic Management",
+      "phase": "full",
+      "credits": 3.0,
+      "total_classes": 20,
+      "min_pct": 75,
+      "venue": "",
+      "schedule_type": "weekly",
+      "sections": {
+        "D": [
+          {
+            "day": 1,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-32"
+          },
+          {
+            "day": 3,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-32"
+          }
+        ],
+        "E": [
+          {
+            "day": 1,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "N-31"
+          },
+          {
+            "day": 3,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "N-31"
+          }
+        ],
+        "A": [
+          {
+            "day": 2,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-21"
+          },
+          {
+            "day": 4,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-21"
+          }
+        ],
+        "C": [
+          {
+            "day": 2,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-31"
+          },
+          {
+            "day": 4,
+            "start": "10:15",
+            "end": "11:45",
+            "room": "L-31"
+          }
+        ],
+        "F": [
+          {
+            "day": 2,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "N-32"
+          },
+          {
+            "day": 4,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "N-32"
+          }
+        ],
+        "B": [
+          {
+            "day": 3,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-22"
+          },
+          {
+            "day": 5,
+            "start": "12:00",
+            "end": "13:30",
+            "room": "L-22"
+          }
+        ]
+      },
+      "instructors": [
+        {
+          "name": "Anirvan Pant",
+          "role": null,
+          "sections": [
+            "A"
+          ],
+          "email": "anirvan@iimcal.ac.in"
+        },
+        {
+          "name": "Biswatosh Saha",
+          "role": "CC",
+          "sections": [
+            "B"
+          ],
+          "email": "biswatosh@iimcal.ac.in"
+        },
+        {
+          "name": "Saptarshi Purkayastha",
+          "role": null,
+          "sections": [
+            "C"
+          ],
+          "email": "saptarshi@iimcal.ac.in"
+        },
+        {
+          "name": "Latasri Hazarika",
+          "role": null,
+          "sections": [
+            "D"
+          ],
+          "email": "latasri@iimcal.ac.in"
+        },
+        {
+          "name": "Ramya T Venkateswaran",
+          "role": null,
+          "sections": [
+            "E"
+          ],
+          "email": "ramyatv@iimcal.ac.in"
+        },
+        {
+          "name": "Kaushik Roy",
+          "role": null,
+          "sections": [
+            "F"
+          ],
+          "email": "kaushik@iimcal.ac.in"
+        }
+      ]
+    }
+  ]
+}
