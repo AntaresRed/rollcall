@@ -3085,6 +3085,36 @@ details[open] > .ab-summary .ab-more svg { transform: rotate(180deg); }
   margin-top: 16px;
   margin-bottom: 0;
 }
+
+/* A graduate's note where the timetable and attendance used to be. Green,
+   the colour the app gives to things that went well, and centred like a
+   card someone hands you rather than a warning. */
+.graduated {
+  margin-top: 24px;
+  padding: 22px 18px 18px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  background: var(--card);
+  text-align: center;
+}
+.graduated-cap {
+  display: block;
+  margin: 0 auto 10px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--present-wash);
+  color: var(--present);
+  box-sizing: content-box;
+}
+.graduated h2 { font-size: 18px; margin: 0 0 6px; letter-spacing: -0.015em; }
+.graduated p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--slate); }
+.graduated .graduated-class { color: var(--present); font-weight: 600; }
+.graduated .btn { margin-top: 6px; }
+/* Profile's: one section among others, so smaller and flush left. */
+.graduated.compact { margin-top: 10px; padding: 14px 16px; text-align: left; }
+.graduated.compact .graduated-cap { display: inline-block; margin: 0 0 6px; padding: 6px; width: 22px; height: 22px; }
+.graduated.compact h2 { font-size: 15px; }
+.graduated.compact p:last-child { margin-bottom: 0; }
 .no-schedule code {
   font-family: var(--mono);
   font-size: 12.5px;

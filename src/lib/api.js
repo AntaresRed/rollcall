@@ -33,6 +33,21 @@ export const venueOf = (cls) =>
 export const cohortOf = (email) =>
   Number(String(email ?? "").toLowerCase().match(/(20\d{2})@/)?.[1]) || null;
 
+/**
+ * When a batch counts as graduated: 1 May of its graduating year, after the
+ * last term and convocation (the owner's call, 2026-12-18). From then on the
+ * app keeps the timetable and attendance for the batches still enrolled and
+ * shows a graduate a note in their place; everything else stays theirs.
+ *
+ * send-class-alerts holds the same date, as GRADUATED_FROM_MONTH_DAY, so the
+ * app and the alerts stop together; retire-graduated.sql spells it out too.
+ * A null cohort (an address with no year) never graduates — it never had a
+ * timetable to begin with.
+ */
+export const GRADUATED_FROM = "05-01";
+export const isGraduated = (cohort, now = new Date()) =>
+  cohort != null && isoDate(now) >= `${cohort}-${GRADUATED_FROM}`;
+
 export const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export const DAY_LONG = {
   1: "Monday", 2: "Tuesday", 3: "Wednesday",

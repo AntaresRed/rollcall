@@ -7,7 +7,7 @@ import {
   loadPublishedCatalogue, loadProfile, setProfileAvatar, cohortOf,
   loadPublishedCohorts, loadCataloguePayload, countedAttendance,
   loadRescheduleConsensus, loadPorAccess, loadLiveVersions,
-  loadOltAttendance, termNumber, attendanceBreakdown,
+  loadOltAttendance, termNumber, attendanceBreakdown, isGraduated,
 } from "./lib/api";
 import { compareWithOlt } from "./lib/olt";
 import { restoreSavedLive } from "./lib/live";
@@ -29,6 +29,7 @@ import NoSchedule from "./screens/NoSchedule";
 import { TodayIcon, TimetableIcon, UtilsIcon, ProfileIcon } from "./screens/TabIcons";
 import Today from "./screens/Today";
 import ScrollCue from "./screens/ScrollCue";
+import Graduated from "./screens/Graduated";
 import { screen, ScreenLoading, ScreenBoundary } from "./screens/ScreenLoad";
 
 // Each screen's code arrives on first use. Timetable, Utils and Profile are
@@ -323,7 +324,10 @@ export default function App() {
         // this student. It is the second years' grid, so serving it to a first
         // year would hand them somebody else's electives — worse than saying
         // nothing is ready. Same for an address carrying no year at all.
-        if (!published?.payload && (!mine || mine !== catalogueCohort())) {
+        //
+        // Not for a graduate: their year's schedule is gone for good, and they
+        // keep the app minus the timetable and attendance (see `graduated`).
+        if (!isGraduated(mine) && !published?.payload && (!mine || mine !== catalogueCohort())) {
           setNoSchedule(true);
         }
 
@@ -471,7 +475,9 @@ export default function App() {
 
   // ---- "Mark present" straight from a notification ----
   useEffect(() => {
-    if (!ready || !classes.length) return;
+    // A graduate's classes are kept only until retire-graduated.sql runs, and
+    // marking them would mean nothing.
+    if (!ready || !classes.length || isGraduated(cohort)) return;
     const params = new URLSearchParams(window.location.search);
     const classId = params.get("mark");
     if (!classId) return;
@@ -488,7 +494,7 @@ export default function App() {
     }
     mark(cls, date, status);
     say(status === "absent" ? "Marked absent" : "Marked present");
-  }, [ready, classes, mark]);
+  }, [ready, classes, mark, cohort]);
 
   // The service worker opens the app at /?focus=today when a notification's
   // body is tapped. Nothing reads that parameter — the app lands on Today
@@ -743,12 +749,16 @@ export default function App() {
   );
   const viewOverrides = viewAs ? EMPTY : overrides;
   const readOnly = Boolean(viewAs);
+  // Past 1 May of their graduating year. The timetable and attendance stay
+  // with the batches still enrolled; a graduate finds a note in their place
+  // and keeps everything else. Never while an admin views as another year.
+  const graduated = !viewAs && isGraduated(cohort, now);
 
   const pendingCount = useMemo(
-    () => (readOnly
+    () => (readOnly || graduated
       ? 0
       : unmarkedSessions(viewClasses, viewAttendance, viewTerm, now, 28, viewOverrides).length),
-    [readOnly, viewClasses, viewAttendance, viewTerm, now, viewOverrides],
+    [readOnly, graduated, viewClasses, viewAttendance, viewTerm, now, viewOverrides],
   );
 
   // ---- OLT: the tester's official copy, laid against their marks ----
@@ -934,14 +944,15 @@ export default function App() {
   // better off at the narrow column width it already has; stretching those
   // to a laptop would just make the lines long. The masthead widens with it
   // so its contents stay lined up with the page.
-  const gridView = tab === "timetable" && !subScreen;
+  const gridView = tab === "timetable" && !subScreen && !graduated;
   // Nothing picked. Viewing as another year always has the catalogue's
   // classes, so this is only ever the student's own state.
   const noCourses = !viewClasses.length;
   // Hidden until something is picked: with no classes there is nothing to
   // alert about, and stacked over the reminder it would compete with the one
   // thing worth doing first. The first save offers alerts anyway.
-  const alertsBanner = !alerts && pushSupported() && !noCourses;
+  // Not for a graduate either: their class alerts have stopped.
+  const alertsBanner = !alerts && pushSupported() && !noCourses && !graduated;
   return (
     <>
       <Masthead
@@ -989,7 +1000,12 @@ export default function App() {
             ? <Splash message={DRAFT_STEPS.drafting} draw={false} task />
             : <ScreenLoading />}
         >
-        {tab === "today" && (
+        {/* A graduate's Today and Timetable: the note in place of the
+            schedule, with the way to what is still theirs. */}
+        {(tab === "today" || tab === "timetable") && graduated && (
+          <Graduated feature={tab} cohort={cohort} onUtils={() => { setTab("utils"); setSubScreen(null); }} />
+        )}
+        {tab === "today" && !graduated && (
           <Today
             occurrences={todaysOccurrences}
             attendance={viewAttendance}
@@ -1001,10 +1017,10 @@ export default function App() {
             onPickCourses={startOver}
           />
         )}
-        {tab === "timetable" && subScreen === "calendar" && (
+        {tab === "timetable" && !graduated && subScreen === "calendar" && (
           <TermCalendar term={viewTerm} now={now} onBack={() => setSubScreen(null)} />
         )}
-        {tab === "timetable" && subScreen === "reschedule" && (
+        {tab === "timetable" && !graduated && subScreen === "reschedule" && (
           <Reschedule
             classes={classes}
             term={term}
@@ -1015,7 +1031,7 @@ export default function App() {
             onBack={() => setSubScreen(null)}
           />
         )}
-        {tab === "timetable" && subScreen === "attendance" && (
+        {tab === "timetable" && !graduated && subScreen === "attendance" && (
           <EditAttendance
             classes={viewClasses}
             attendance={viewAttendance}
@@ -1027,7 +1043,7 @@ export default function App() {
             onBack={() => setSubScreen(null)}
           />
         )}
-        {tab === "timetable" && subScreen === "breakdown" && (
+        {tab === "timetable" && !graduated && subScreen === "breakdown" && (
           <AttendanceBreakdown
             classes={viewClasses}
             attendance={viewAttendance}
@@ -1075,7 +1091,10 @@ export default function App() {
         {tab === "utils" && subScreen === "mail" && (
           <Utils onOpen={openSub} group="mail" />
         )}
-        {tab === "utils" && subScreen === "leave" && (
+        {tab === "utils" && subScreen === "leave" && graduated && (
+          <Graduated feature="leave" cohort={cohort} />
+        )}
+        {tab === "utils" && subScreen === "leave" && !graduated && (
           <LeaveMail
             email={session.user?.email ?? ""}
             accountName={session.user?.user_metadata?.full_name ?? session.user?.user_metadata?.name ?? ""}
@@ -1104,7 +1123,7 @@ export default function App() {
                           start={porStart?.back?.tab} startHostel={porStart?.back?.hostel} />
         )}
         {tab === "utils" && !subScreen && <Utils onOpen={openSub} />}
-        {tab === "timetable" && !subScreen && (
+        {tab === "timetable" && !graduated && !subScreen && (
           <Timetable
             classes={viewClasses}
             now={now}
@@ -1138,8 +1157,12 @@ export default function App() {
             term={viewTerm}
             now={now}
             overrides={viewOverrides}
-            onChangeCourses={readOnly ? null : startOver}
+            onChangeCourses={readOnly || graduated ? null : startOver}
             pickKind={catalogueKind()}
+            // Attendance and its tools give way to a note; the rest of
+            // Profile is the same for a graduate.
+            graduated={graduated}
+            cohort={cohort}
             onSignOut={handleSignOut}
             onScheduleAdmin={isAdmin && !readOnly ? () => openSub("admin") : null}
             onPorDashboard={isAdmin && !readOnly ? () => openSub("pordash") : null}
@@ -1149,8 +1172,8 @@ export default function App() {
             // the bar's "Back to mine" is the way out.
             viewAsCohorts={isAdmin && !viewAs ? cohorts.filter((c) => c.cohort_year !== cohort) : []}
             onViewAs={enterViewAs}
-            onOfficialAttendance={isTester && !readOnly ? () => openSub("olt") : null}
-            oltPassword={isTester && !readOnly}
+            onOfficialAttendance={isTester && !readOnly && !graduated ? () => openSub("olt") : null}
+            oltPassword={isTester && !readOnly && !graduated}
           />
         )}
         </Suspense>

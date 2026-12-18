@@ -30,9 +30,15 @@ import webpush from "npm:web-push@3.6.7";
  * bare 500 turned up and there was no way to tell a deploy artefact from a
  * real fault.
  */
-const BUILD = "2026-10-02a";
+const BUILD = "2026-12-18a";
 
 const SWEEP_MINUTES = 5; // must match the cron interval
+
+// A batch graduates on this day of its graduating year (the class of 2027 on
+// 1 May 2027), and from then on its classes raise no alerts. The app keeps the
+// same date as GRADUATED_FROM in src/lib/api.js — Deno can't import that file,
+// so test/logic.mjs checks the two match. Judged on India's calendar.
+const GRADUATED_FROM_MONTH_DAY = "05-01";
 
 // How long the window stays open after it first could have fired. Six sweeps
 // of slack, so a missed tick doesn't lose the alert.
@@ -301,7 +307,14 @@ async function sweep(started: number, pending: Pending): Promise<Response> {
         .range(from, to)),
   ]);
 
-  const classes = allClasses.filter((c) => subscribed.has(c.user_id));
+  // Graduates' classes stay in the table until retire-graduated.sql is run,
+  // and with no current term for their year the full-term ones would alert
+  // every week for good. Left out here instead, from the day they graduate.
+  const todayInIndia = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+  const graduates = new Set(profiles
+    .filter((p) => p.cohort_year != null && todayInIndia >= `${p.cohort_year}-${GRADUATED_FROM_MONTH_DAY}`)
+    .map((p) => p.id));
+  const classes = allClasses.filter((c) => subscribed.has(c.user_id) && !graduates.has(c.user_id));
 
   // Rescheduled and cancelled occurrences. A moved class must not alert on the
   // date it was originally due, and must alert on the date it actually runs.

@@ -4,6 +4,7 @@ import {
   expectedSessions, unmarkedSessions, occurrencesOn, attendanceKey, isoDate, weekdayOf,
   catalogueDrift, currentSlotOf, attendanceBreakdown, markableSessions,
   undecidedReschedules, countedAttendance, rescheduleProposals, proposalKey, termNumber,
+  isGraduated, GRADUATED_FROM,
 } from "../src/lib/api.js";
 import { facultyDirectory, facultyCount } from "../src/lib/directory.js";
 import { BUILDINGS, findRoom, venueNote, searchRooms, floorsOf, roomKey } from "../src/lib/rooms.js";
@@ -3444,6 +3445,25 @@ console.log("Pre MT / Post MT ticks");
   check("junk in storage opens on the default", same(loadHalves("timetable", t, "2026-11-10", junk), { pre: false, post: true }));
   const odd = { getItem: () => JSON.stringify({ timetable: { term: "t2", pre: "yes", post: 1 } }), setItem: () => {} };
   check("a half-written choice opens on the default", same(loadHalves("timetable", t, "2026-11-10", odd), { pre: false, post: true }));
+}
+
+{
+  console.log("\ngraduated batches");
+  check("a batch is enrolled on the last day of April",
+    !isGraduated(2027, new Date("2027-04-30T23:30:00")));
+  check("and graduated from 1 May of its year", isGraduated(2027, new Date("2027-05-01T00:05:00")));
+  check("an earlier batch is long graduated", isGraduated(2026, new Date("2026-12-18T10:00:00")));
+  check("the batches on campus are not", !isGraduated(2027, new Date("2026-12-18T10:00:00"))
+    && !isGraduated(2028, new Date("2026-12-18T10:00:00")));
+  check("an address with no year never graduates", !isGraduated(null, new Date("2040-01-01T10:00:00")));
+  // The alert sender keeps its own copy of the date (Deno can't import this
+  // file), so this is what stops the two from parting ways.
+  const sender = readFileSync(path.join(process.cwd(), "supabase/functions/send-class-alerts/index.ts"), "utf8");
+  check("send-class-alerts stops alerts on the same date",
+    sender.includes(`GRADUATED_FROM_MONTH_DAY = "${GRADUATED_FROM}"`));
+  const retire = readFileSync(path.join(process.cwd(), "supabase/retire-graduated.sql"), "utf8");
+  check("retire-graduated.sql picks out graduates by the same date",
+    retire.includes(`make_date(p.cohort_year, ${Number(GRADUATED_FROM.slice(0, 2))}, ${Number(GRADUATED_FROM.slice(3))})`));
 }
 
 Promise.all(later).catch((err) => {

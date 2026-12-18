@@ -4,6 +4,7 @@ import { coursesForHalves, profileHasHalves } from "../lib/halves";
 import Stats from "./Stats";
 import HalfTicks, { useHalves } from "./HalfTicks";
 import { OltPasswordSettings } from "./OltSync";
+import Graduated from "./Graduated";
 import { AVATARS, avatarSrc, usableExclusive, exclusiveSrc } from "../lib/avatars";
 import { track } from "../lib/track";
 
@@ -43,6 +44,8 @@ export default function Profile({
   exclusiveInitial,
   // Stands in for the remembered Pre MT / Post MT ticks in the smoke test.
   halvesInitial,
+  // Past their batch's graduation (isGraduated): attendance is off for them.
+  graduated = false, cohort = null,
 }) {
   const user = session?.user;
   const meta = user?.user_metadata ?? {};
@@ -169,18 +172,26 @@ export default function Profile({
         </div>
       </div>
 
-      {rows.length > 0 && (
-        <div className={`profile-summary${atRisk ? " warn" : ""}`}>
-          <strong>{atRisk}</strong>
-          <span>{atRisk === 1 ? "course" : "courses"} near the line</span>
-        </div>
-      )}
+      {/* A graduate's attendance is a closed book: a note where the summary
+          and the course cards were, and the rest of Profile as it is. */}
+      {graduated ? (
+        <Graduated feature="attendance" cohort={cohort} />
+      ) : (
+        <>
+          {rows.length > 0 && (
+            <div className={`profile-summary${atRisk ? " warn" : ""}`}>
+              <strong>{atRisk}</strong>
+              <span>{atRisk === 1 ? "course" : "courses"} near the line</span>
+            </div>
+          )}
 
-      <Stats
-        classes={shown} attendance={attendance} term={term} now={now} overrides={overrides}
-        controls={ticks ? <HalfTicks halves={halves} onChange={setHalves} /> : null}
-        emptyText={classes?.length ? "Tick Pre MT or Post MT to see those courses." : null}
-      />
+          <Stats
+            classes={shown} attendance={attendance} term={term} now={now} overrides={overrides}
+            controls={ticks ? <HalfTicks halves={halves} onChange={setHalves} /> : null}
+            emptyText={classes?.length ? "Tick Pre MT or Post MT to see those courses." : null}
+          />
+        </>
+      )}
 
       <div className="profile-actions">
         {/* Testers only, and again only a way in: olt_attendance's policy

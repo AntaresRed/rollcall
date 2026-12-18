@@ -32,7 +32,7 @@ npm run build    # eslint + all tests + vite build — run before saying anythin
 npm run smoke    # tests only
 ```
 
-`npm run build` must end with `135/135 screens rendered` and `all logic checks passed`.
+`npm run build` must end with `140/140 screens rendered` and `all logic checks passed`.
 
 The app needs `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and
 `VITE_VAPID_PUBLIC_KEY` (see `.env.example`). Screens that need sign-in can't be
@@ -116,6 +116,12 @@ Workbook in `../rollcall-resources/` → `scripts/build_<x>.py` → `src/data/<x
   The pre-removal workbooks are `*.before-2026-10-29.xlsx` beside the live ones.
 - **Cohorts** are the graduating year parsed from the email. `null` means
   unknown. It must never be treated as "unfiltered".
+- **Graduates:** a batch graduates on 1 May of its graduating year
+  (`isGraduated` in `src/lib/api.js`). From then on Today, the Timetable,
+  Leave Mail and Profile's attendance show a note (`Graduated.jsx`) and
+  everything else stays; `send-class-alerts` skips them on the same date, and
+  `supabase/retire-graduated.sql` clears their classes and push subscriptions
+  each year. `test/logic.mjs` fails if the three dates drift apart.
 - **Reschedules:** a `session_overrides` row with no `new_date` means
   "rescheduled, date not decided" — the app no longer cancels classes, and
   older rows once labelled "cancelled" are read the same way. It raises no

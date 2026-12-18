@@ -30,6 +30,7 @@ import NightMessMenu from "../src/screens/NightMessMenu";
 import MessMenu from "../src/screens/MessMenu";
 import OrderHistory from "../src/screens/OrderHistory";
 import NoSchedule from "../src/screens/NoSchedule";
+import Graduated from "../src/screens/Graduated";
 import CampusServices from "../src/screens/CampusServices";
 import TuckShops from "../src/screens/TuckShops";
 import AttendanceBreakdown from "../src/screens/AttendanceBreakdown";
@@ -414,6 +415,13 @@ const cases = [
     email="armageddon@email.iimcal.ac.in" cohort={null} onSignOut={noop} />],
   ["NoSchedule / no way out offered", <NoSchedule key="ns3"
     email="rsharma@email.iimcal.ac.in" cohort={null} />],
+  // A graduate's notes in place of the timetable and attendance features.
+  ["Graduated / Today", <Graduated key="gt" feature="today" cohort={2026} onUtils={noop} />],
+  ["Graduated / Timetable", <Graduated key="gtt" feature="timetable" cohort={2026} onUtils={noop} />],
+  ["Graduated / Leave Mail", <Graduated key="gl" feature="leave" cohort={2026} />],
+  ["Graduated / unknown feature", <Graduated key="gu" feature="nope" cohort={null} />],
+  ["Profile / graduated", <Profile key="pg" session={{ user: { email: "a2026@email.iimcal.ac.in", user_metadata: {} } }}
+      classes={classes} attendance={attendance} onSignOut={noop} graduated cohort={2026} />],
   ["AttendanceBreakdown", <AttendanceBreakdown key="ab" classes={classes} attendance={attendance}
       term={term} now={now} overrides={overrides} onBack={noop} />],
   ["AttendanceBreakdown / no courses", <AttendanceBreakdown key="abe" classes={[]} attendance={[]}
