@@ -3110,6 +3110,28 @@ details[open] > .ab-summary .ab-more svg { transform: rotate(180deg); }
 .graduated p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--slate); }
 .graduated .graduated-class { color: var(--present); font-weight: 600; }
 .graduated .btn { margin-top: 6px; }
+/* What a graduate keeps, as pills in the same green as the congratulations:
+   each one picked out, none of them a button (the one below is). */
+.graduated .graduated-still { margin: 4px 0 8px; font-weight: 600; color: var(--ink); }
+.graduated-kept {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.graduated-kept li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--present-wash);
+  color: var(--present);
+  font-size: 13px;
+  font-weight: 600;
+}
+.graduated-kept li:last-child { background: none; color: var(--slate); font-weight: 500; padding-inline: 4px; }
+.btn.graduated-go { background: var(--present); border-color: var(--present); color: #fff; }
 /* Profile's: one section among others, so smaller and flush left. */
 .graduated.compact { margin-top: 10px; padding: 14px 16px; text-align: left; }
 .graduated.compact .graduated-cap { display: inline-block; margin: 0 0 6px; padding: 6px; width: 22px; height: 22px; }

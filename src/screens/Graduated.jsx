@@ -28,6 +28,9 @@ const COPY = {
   },
 };
 
+/** The Utils features a graduate keeps, as they're named there. */
+const STILL_YOURS = ["Mess menus", "Directories", "Campus services", "J-Maps", "and the rest of Utils"];
+
 export default function Graduated({ feature, cohort, onUtils = null }) {
   const copy = COPY[feature] ?? COPY.today;
   return (
@@ -38,10 +41,18 @@ export default function Graduated({ feature, cohort, onUtils = null }) {
         <p className="graduated-class">Congratulations, class of {cohort}.</p>
       )}
       <p>{copy.body}</p>
+      {/* What's still theirs, each one picked out so it reads at a glance
+          rather than as the tail of a sentence, and the button names them
+          too: "Open Utils" meant nothing to someone who never used the tab. */}
       {onUtils && (
         <>
-          <p>Mess menus, directories, campus services, J-Maps and the rest are all still yours.</p>
-          <button className="btn ghost block" onClick={onUtils}>Open Utils</button>
+          <p className="graduated-still">Still all yours:</p>
+          <ul className="graduated-kept">
+            {STILL_YOURS.map((f) => <li key={f}>{f}</li>)}
+          </ul>
+          <button className="btn block graduated-go" onClick={onUtils}>
+            See mess menus, directories & more
+          </button>
         </>
       )}
     </div>
