@@ -117,9 +117,10 @@ Workbook in `../rollcall-resources/` → `scripts/build_<x>.py` → `src/data/<x
 - **Cohorts** are the graduating year parsed from the email. `null` means
   unknown. It must never be treated as "unfiltered".
 - **Graduates:** a batch graduates on 1 May of its graduating year
-  (`isGraduated` in `src/lib/api.js`). From then on Today, the Timetable,
-  Leave Mail and Profile's attendance show a note (`Graduated.jsx`) and
-  everything else stays; `send-class-alerts` skips them on the same date, and
+  (`isGraduated` in `src/lib/api.js`). From then on only the timetable and
+  attendance change: Today, the Timetable and Profile's attendance show a
+  note (`Graduated.jsx`), and everything else, Leave Mail included, stays
+  exactly as it is; `send-class-alerts` skips them on the same date, and
   `supabase/retire-graduated.sql` clears their classes and push subscriptions
   each year. `test/logic.mjs` fails if the three dates drift apart.
 - **Reschedules:** a `session_overrides` row with no `new_date` means

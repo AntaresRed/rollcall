@@ -1091,10 +1091,7 @@ export default function App() {
         {tab === "utils" && subScreen === "mail" && (
           <Utils onOpen={openSub} group="mail" />
         )}
-        {tab === "utils" && subScreen === "leave" && graduated && (
-          <Graduated feature="leave" cohort={cohort} />
-        )}
-        {tab === "utils" && subScreen === "leave" && !graduated && (
+        {tab === "utils" && subScreen === "leave" && (
           <LeaveMail
             email={session.user?.email ?? ""}
             accountName={session.user?.user_metadata?.full_name ?? session.user?.user_metadata?.name ?? ""}

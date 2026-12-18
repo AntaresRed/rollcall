@@ -2,13 +2,14 @@
  * What a graduate finds where the timetable and attendance used to be.
  *
  * Those features are kept for the batches still enrolled (see isGraduated in
- * src/lib/api.js). A graduate keeps the rest of the app, so this stands in
- * place — on Today, the Timetable, Leave Mail and Profile's attendance — rather
- * than the tab vanishing: a missing tab looks like a fault, a note says why.
- * Warm on purpose: the person reading it has just finished two years here.
+ * src/lib/api.js), and only those. A graduate keeps the rest of the app,
+ * Leave Mail included, so this stands in place — on Today, the Timetable and
+ * Profile's attendance — rather than the tab vanishing: a missing tab looks
+ * like a fault, a note says why. Warm on purpose: the person reading it has
+ * just finished two years here.
  *
- *   feature   "today" | "timetable" | "leave" | "attendance" — which one
- *             this stands in for
+ *   feature   "today" | "timetable" | "attendance" — which one this stands
+ *             in for
  *   cohort    the graduating year, to congratulate by name
  *   onUtils   opens the Utils tab; left out where it would be no help
  */
@@ -20,10 +21,6 @@ const COPY = {
   timetable: {
     head: "No more 8:30s",
     body: "The weekly timetable, attendance and reschedules are kept for the batches currently enrolled. Yours is a finished chapter, and a good one.",
-  },
-  leave: {
-    head: "No leave to ask for now",
-    body: "Leave Mail is for students still attending classes, so it rests with the batches on campus. Guest Entry and hall bookings are still here whenever you visit.",
   },
   attendance: {
     head: "Attendance has hung up its boots",

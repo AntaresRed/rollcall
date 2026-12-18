@@ -418,7 +418,7 @@ const cases = [
   // A graduate's notes in place of the timetable and attendance features.
   ["Graduated / Today", <Graduated key="gt" feature="today" cohort={2026} onUtils={noop} />],
   ["Graduated / Timetable", <Graduated key="gtt" feature="timetable" cohort={2026} onUtils={noop} />],
-  ["Graduated / Leave Mail", <Graduated key="gl" feature="leave" cohort={2026} />],
+  ["Graduated / Profile's attendance", <Graduated key="ga" feature="attendance" cohort={2026} />],
   ["Graduated / unknown feature", <Graduated key="gu" feature="nope" cohort={null} />],
   ["Profile / graduated", <Profile key="pg" session={{ user: { email: "a2026@email.iimcal.ac.in", user_metadata: {} } }}
       classes={classes} attendance={attendance} onSignOut={noop} graduated cohort={2026} />],
